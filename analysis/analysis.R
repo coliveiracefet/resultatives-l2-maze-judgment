@@ -1,8 +1,12 @@
+# ==================================================================
 # Sensitivity to resultative predicate constraints in L2 English
-# Open the project in RStudio (working directory = repository root) and run this script line by line.
-# Only the analyses, tables and figures reported in the article.
+# Analysis script for the article (only what is reported in it)
+#
+# Open resultatives.Rproj in RStudio (working directory = repository root)
+# and run this script line by line.
+# ==================================================================
 
-# install.packages(c("dplyr", "ggplot2", "lme4", "emmeans", "ordinal", "sjPlot", "MASS"))
+# install.packages(c("dplyr", "ggplot2", "lme4", "emmeans", "ordinal", "sjPlot"))
 
 library(dplyr)
 library(ggplot2)
@@ -11,104 +15,124 @@ library(emmeans)
 library(ordinal)
 library(sjPlot)
 
-emm_options(lmer.df = "asymptotic")   # z tests for lmer contrasts, as in the article
+# Contrasts from lmer models are tested with z tests (as in Tables 5 and 6)
+emm_options(lmer.df = "asymptotic")
 
 
-##### TASK 1: MAZE #####
+# ==================================================================
+# TASK 1: MAZE
+# ==================================================================
 
+## ------------------------------------------------------------------
+## Reading the data
+## ------------------------------------------------------------------
 # One row per trial at the critical adjective; rt is empty for excluded trials
-maze <- read.csv("data/maze.csv")
-items <- read.csv("data/item_covariates.csv")   # critical adjective and SUBTLEX-US log frequency
+maze  <- read.csv("data/maze.csv")
+items <- read.csv("data/item_covariates.csv")   # critical adjective and its frequency (SUBTLEX-US)
 
-## Table 4 (totals): excluded trials by group and construction
+## Table 4: excluded trials by group and construction
 table(maze$group, maze$construction, is.na(maze$rt))[, , "TRUE"]
-sum(is.na(maze$rt)); nrow(maze)
+sum(is.na(maze$rt))   # excluded trials
+nrow(maze)            # all trials
 
+## ------------------------------------------------------------------
+## Preparing the data
+## ------------------------------------------------------------------
 maze <- maze %>%
   filter(!is.na(rt)) %>%
   left_join(items %>% select(item, adjective, lg10wf), by = "item") %>%
-  mutate(pid = factor(paste(group, participant)),
-         item = factor(item),
-         group = factor(group, levels = c("NIB", "IB", "NS")),
-         cond = factor(construction, levels = c("RST", "DPC", "UR")),
-         logRT = log(rt),
-         cond_UR = as.numeric(cond == "UR"),
-         adjlen_c = nchar(adjective) - mean(nchar(adjective)),
-         lg10wf_c = lg10wf - mean(lg10wf))
+  mutate(
+    pid     = factor(paste(group, participant)),
+    item    = factor(item),
+    group   = factor(group, levels = c("NIB", "IB", "NS")),         # reference: NIB
+    cond    = factor(construction, levels = c("RST", "DPC", "UR")),  # reference: RST
+    logRT   = log(rt),                       # RTs are right-skewed, so we model log RT
+    cond_UR = as.numeric(cond == "UR"),      # 1 = unlicensed resultative (used in the random slope)
+    adjlen_c = nchar(adjective) - mean(nchar(adjective)),   # adjective length (centered)
+    lg10wf_c = lg10wf - mean(lg10wf)                        # adjective frequency (centered)
+  )
 
-nrow(maze); min(maze$rt)   # 1,400 valid trials; fastest RT 394 ms
+nrow(maze)      # 1,400 valid trials
+min(maze$rt)    # fastest RT
 
 ## Table 3: mean RT by group and construction
-maze %>% group_by(group, cond) %>% summarise(mean_rt = mean(rt)) %>% print()
+maze %>%
+  group_by(group, cond) %>%
+  summarise(mean_rt = mean(rt), .groups = "drop") %>%
+  print()
 
-## Figure 2: RT boxplot
+## Figure 2: boxplot of RTs
 ggplot(maze, aes(x = cond, y = rt, fill = group)) +
   geom_boxplot(alpha = 0.5) +
   labs(x = "Condition", y = "Reaction time (ms)", fill = "Profile") +
   theme_minimal()
 
-## Transformation: Box-Cox lambda for raw RT (-0.43, so log RT)
-bc <- MASS::boxcox(rt ~ 1, data = maze, lambda = seq(-2, 2, 0.001), plotit = FALSE)
-bc$x[which.max(bc$y)]
+## ------------------------------------------------------------------
+## Table 5: linear mixed-effects model on log RT
+## ------------------------------------------------------------------
+# Fixed effects: group, construction and their interaction
+# Random effects: each participant and each item has its own speed (intercepts),
+#                 and participants differ in how much the unlicensed condition slows them down
+model.full <- lmer(logRT ~ group * cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item),
+                   data = maze)
+summary(model.full)
+tab_model(model.full, transform = NULL, show.se = TRUE, show.stat = TRUE, show.r2 = FALSE)
 
-# Initial model on raw RT with correlated slopes: degenerate correlation of -1.00
-model_initial <- lmer(rt ~ group * cond + (1 + cond | pid) + (1 | item), data = maze)
-VarCorr(model_initial)
+# Does the interaction improve the model? (likelihood ratio test)
+model.maineff <- lmer(logRT ~ group + cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item),
+                      data = maze)
+anova(model.maineff, model.full)
 
-# Both slopes, uncorrelated: the DPC-RST slope variance is estimated at zero
-maze$cond_DPC <- as.numeric(maze$cond == "DPC")
-model_two_slopes <- lmer(logRT ~ group * cond + (1 | pid) + (0 + cond_DPC | pid) + (0 + cond_UR | pid) + (1 | item),
-                         data = maze)
-VarCorr(model_two_slopes)
+# Adjective length and frequency added as covariates: do they change anything?
+model.cov <- lmer(logRT ~ group * cond + adjlen_c + lg10wf_c + (1 | pid) + (0 + cond_UR | pid) + (1 | item),
+                  data = maze)
+anova(model.full, model.cov)
 
-## Table 5: final model (log RT)
-model_maze <- lmer(logRT ~ group * cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item), data = maze)
-summary(model_maze)
-tab_model(model_maze, transform = NULL, show.se = TRUE, show.stat = TRUE)
+## ------------------------------------------------------------------
+## Table 6: construction effects within each group, and their comparison between groups
+## ------------------------------------------------------------------
+# Step 1: in each group, how much slower is each construction than RST?
+effects_maze <- contrast(emmeans(model.full, ~ cond | group), method = "trt.vs.ctrl", adjust = "none")
+effects_maze
+summary(effects_maze) %>% mutate(percent = round(100 * (exp(estimate) - 1)))   # change in RT (%)
 
-# Likelihood ratio tests (ML fits)
-model_maze_ml <- update(model_maze, REML = FALSE)
-anova(update(model_maze_ml, . ~ group + cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item)), model_maze_ml)  # interaction
-anova(update(model_maze_ml, . ~ cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item)), model_maze_ml)          # profile
-anova(update(model_maze_ml, . ~ group + (1 | pid) + (0 + cond_UR | pid) + (1 | item)), model_maze_ml)         # construction
+# Step 2: is that effect larger in one group than in another?
+groups_maze <- pairs(effects_maze, by = "contrast", reverse = TRUE, adjust = "none")
+groups_maze
+summary(groups_maze) %>% mutate(percent = round(100 * (exp(estimate) - 1)))
 
-# Adjective length and frequency as covariates
-anova(model_maze_ml, update(model_maze_ml, . ~ . + adjlen_c + lg10wf_c))
+## Check: the same comparisons in two other models
+# (a) with by-item random slopes for group
+model.items <- lmer(logRT ~ group * cond + (1 | pid) + (0 + cond_UR | pid) + (1 + group | item),
+                    data = maze, control = lmerControl(optimizer = "bobyqa"))
+effects_items <- contrast(emmeans(model.items, ~ cond | group), method = "trt.vs.ctrl", adjust = "none")
+effects_items
+pairs(effects_items, by = "contrast", reverse = TRUE, adjust = "none")
 
-## Table 6: UR - RST within each group, and interaction contrasts between groups
-contrast(emmeans(model_maze, ~ cond | group), method = list("UR - RST" = c(-1, 0, 1)))
-interaction_maze <- contrast(emmeans(model_maze, ~ group * cond),
-                             interaction = c("revpairwise", "revpairwise"), adjust = "none")
-interaction_maze
+# (b) on raw RT
+model.raw <- lmer(rt ~ group * cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item), data = maze)
+effects_raw <- contrast(emmeans(model.raw, ~ cond | group), method = "trt.vs.ctrl", adjust = "none")
+effects_raw
+pairs(effects_raw, by = "contrast", reverse = TRUE, adjust = "none")
 
-# Standardized d of the interaction contrasts: estimate / total SD (all variance components, ML fit)
-total_sd <- sqrt(sum(as.data.frame(VarCorr(model_maze_ml))$vcov))
-subset(as.data.frame(interaction_maze), cond_revpairwise == "UR - RST") %>%
-  mutate(d = estimate / total_sd)
-
-# Sensitivity 1: by-item random slopes for group
-model_maze_items <- lmer(logRT ~ group * cond + (1 | pid) + (0 + cond_UR | pid) + (1 + group | item),
-                         data = maze, control = lmerControl(optimizer = "bobyqa"))
-contrast(emmeans(model_maze_items, ~ group * cond), interaction = c("revpairwise", "revpairwise"), adjust = "none")
-contrast(emmeans(model_maze_items, ~ cond | group), method = list("UR - RST" = c(-1, 0, 1)))
-
-# Sensitivity 2: raw RT
-model_maze_raw <- lmer(rt ~ group * cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item), data = maze)
-contrast(emmeans(model_maze_raw, ~ group * cond), interaction = c("revpairwise", "revpairwise"), adjust = "none")
-contrast(emmeans(model_maze_raw, ~ cond | group), method = list("UR - RST" = c(-1, 0, 1)))
-
-## Figure 3: estimated marginal means, back-transformed to ms
-fig3 <- as.data.frame(emmeans(model_maze, ~ cond | group)) %>%
+## Figure 3: estimated mean RT (back-transformed to ms) with 95% CI
+fig3 <- as.data.frame(emmeans(model.full, ~ cond | group)) %>%
   mutate(rt = exp(emmean), lower = exp(asymp.LCL), upper = exp(asymp.UCL))
 ggplot(fig3, aes(x = cond, y = rt, colour = group, group = group)) +
   geom_errorbar(aes(ymin = lower, ymax = upper), width = 0, linewidth = 4, alpha = 0.35) +
-  geom_line(linewidth = 0.8) + geom_point(size = 2.2) +
+  geom_line(linewidth = 0.8) +
+  geom_point(size = 2.2) +
   labs(x = "Condition", y = "Reaction time (ms)", colour = "Profile") +
   theme_minimal()
 
 
-##### TASK 2: TIMED ACCEPTABILITY JUDGMENT #####
+# ==================================================================
+# TASK 2: TIMED ACCEPTABILITY JUDGMENT
+# ==================================================================
 
+## ------------------------------------------------------------------
+## Reading and preparing the data
+## ------------------------------------------------------------------
 # score: 1-5; X = no response within 5 s; Y = response faster than 1,500 ms
 judg <- read.csv("data/judgment.csv", colClasses = c(score = "character"))
 
@@ -118,18 +142,23 @@ judg %>% group_by(group) %>% summarise(excluded = 100 * mean(!score %in% as.char
 
 judg <- judg %>%
   filter(score %in% as.character(1:5)) %>%
-  mutate(pid = factor(paste(group, participant)),
-         item = factor(item),
-         group = factor(group, levels = c("NIB", "IB", "NS")),
-         cond = factor(construction, levels = c("RST", "UR", "DPC")),
-         score = as.integer(score),
-         rating = factor(score, ordered = TRUE))
+  mutate(
+    pid    = factor(paste(group, participant)),
+    item   = factor(item),
+    group  = factor(group, levels = c("NIB", "IB", "NS")),         # reference: NIB
+    cond   = factor(construction, levels = c("RST", "UR", "DPC")),  # reference: RST
+    score  = as.integer(score),
+    rating = factor(score, ordered = TRUE)                          # ordinal response
+  )
 nrow(judg)   # 1,447 valid ratings
 
 ## Table 7: mean and median ratings
-judg %>% group_by(group, cond) %>% summarise(mean = mean(score), median = median(score)) %>% print()
+judg %>%
+  group_by(group, cond) %>%
+  summarise(mean = mean(score), median = median(score), .groups = "drop") %>%
+  print()
 
-## Figure 4: rating boxplot with group means (crosses)
+## Figure 4: boxplot of ratings, with group means (crosses)
 ggplot(judg, aes(x = group, y = score, fill = cond)) +
   geom_boxplot(alpha = 0.5) +
   stat_summary(fun = mean, geom = "point", shape = 4, size = 3, position = position_dodge(0.75)) +
@@ -144,41 +173,38 @@ ggplot(judg, aes(x = factor(score), fill = cond)) +
   labs(x = "Score", y = "Proportion", fill = "Construction") +
   theme_minimal()
 
-## Table 8: cumulative link mixed model (odds ratios)
-model_judg <- clmm(rating ~ group * cond + (1 | pid) + (1 | item), data = judg)
-summary(model_judg)
-tab_model(model_judg, show.se = TRUE, show.stat = TRUE)
+## ------------------------------------------------------------------
+## Table 8: cumulative link mixed model (CLMM)
+## ------------------------------------------------------------------
+# Fixed effects: group, construction and their interaction
+# Random effects: participants and items (intercepts)
+model.judg <- clmm(rating ~ group * cond + (1 | pid) + (1 | item), data = judg)
+summary(model.judg)
+tab_model(model.judg, show.se = TRUE, show.stat = TRUE, show.r2 = FALSE)
 
-# Likelihood ratio tests
-anova(clmm(rating ~ group + cond + (1 | pid) + (1 | item), data = judg), model_judg)  # interaction
-anova(clmm(rating ~ cond + (1 | pid) + (1 | item), data = judg), model_judg)          # profile
-anova(clmm(rating ~ group + (1 | pid) + (1 | item), data = judg), model_judg)         # construction
+# Does the interaction improve the model? (likelihood ratio test)
+model.judg.maineff <- clmm(rating ~ group + cond + (1 | pid) + (1 | item), data = judg)
+anova(model.judg.maineff, model.judg)
 
-## Table 9: groups within each construction (Tukey within each set of three)
-pairs(emmeans(model_judg, ~ group | cond))
+## Table 9: group differences within each construction (Tukey)
+pairs(emmeans(model.judg, ~ group | cond))
 
-## Table 10: constructions within each group (Tukey within each set of three)
-pairs(emmeans(model_judg, ~ cond | group))
+## Table 10: construction differences within each group (Tukey)
+pairs(emmeans(model.judg, ~ cond | group))
 
-# Sensitivity: random slopes
-model_judg_slopes <- clmm(rating ~ group * cond + (1 + cond | pid) + (1 + group | item), data = judg)
-pairs(emmeans(model_judg_slopes, ~ cond | group))
+# Is the UR - RST difference larger in one group than in another? (same steps as Table 6)
+effects_judg <- contrast(emmeans(model.judg, ~ cond | group), method = "trt.vs.ctrl", adjust = "none")
+pairs(effects_judg, by = "contrast", reverse = TRUE, adjust = "none")
 
-# Ratings z-scored within participants: IB vs NIB on the UR - RST difference
-judg <- judg %>%
-  group_by(pid) %>%
-  mutate(z = if (sd(score) > 0) (score - mean(score)) / sd(score) else 0) %>%
-  ungroup() %>%
-  mutate(cond_DPC = as.numeric(cond == "DPC"), cond_UR = as.numeric(cond == "UR"))
-model_z <- lmer(z ~ group * cond + (1 | pid) + (0 + cond_DPC | pid) + (0 + cond_UR | pid) + (1 | item),
-                data = judg, REML = FALSE)
-anova(update(model_z, . ~ group + cond + (1 | pid) + (0 + cond_DPC | pid) + (0 + cond_UR | pid) + (1 | item)), model_z)
-contrast(emmeans(model_z, ~ group * cond), interaction = c("revpairwise", "revpairwise"), adjust = "none")
+# Check: Table 10 with random slopes
+model.judg.slopes <- clmm(rating ~ group * cond + (1 + cond | pid) + (1 + group | item), data = judg)
+pairs(emmeans(model.judg.slopes, ~ cond | group))
 
-## Figure 6: expected rating (1-5) from the CLMM
-fig6 <- as.data.frame(emmeans(model_judg, ~ group * cond, mode = "mean.class"))
+## Figure 6: expected rating (1-5) from the CLMM, with 95% CI
+fig6 <- as.data.frame(emmeans(model.judg, ~ group * cond, mode = "mean.class"))
 ggplot(fig6, aes(x = cond, y = mean.class, colour = group, group = group)) +
   geom_errorbar(aes(ymin = asymp.LCL, ymax = asymp.UCL), width = 0, linewidth = 4, alpha = 0.35) +
-  geom_line(linewidth = 0.8) + geom_point(size = 2.2) +
+  geom_line(linewidth = 0.8) +
+  geom_point(size = 2.2) +
   labs(x = "Condition", y = "Acceptability rating (1-5)", colour = "Profile") +
   theme_minimal()

@@ -45,10 +45,9 @@
 > min(maze$rt)
 [1] 394.39
 
-> maze %>% group_by(group, cond) %>% summarise(mean_rt = mean(rt)) %>% 
-+     print()
+> maze %>% group_by(group, cond) %>% summarise(mean_rt = mean(rt), 
++     .groups = "drop") %>% print()
 # A tibble: 9 × 3
-# Groups:   group [3]
   group cond  mean_rt
   <fct> <fct>   <dbl>
 1 NIB   RST     1080.
@@ -65,41 +64,10 @@
 +     geom_boxplot(alpha = 0.5) + labs(x = "Condition", y = "Reaction time (ms)", 
 +     fill = "Profile") + theme_minimal()
 
-> bc <- MASS::boxcox(rt ~ 1, data = maze, lambda = seq(-2, 
-+     2, 0.001), plotit = FALSE)
-
-> bc$x[which.max(bc$y)]
-[1] -0.431
-
-> model_initial <- lmer(rt ~ group * cond + (1 + cond | 
-+     pid) + (1 | item), data = maze)
-
-> VarCorr(model_initial)
- Groups   Name        Std.Dev. Corr          
- pid      (Intercept) 194.232                
-          condDPC      29.208  -1.000        
-          condUR      190.453   0.700 -0.698 
- item     (Intercept) 159.245                
- Residual             366.085                
-
-> maze$cond_DPC <- as.numeric(maze$cond == "DPC")
-
-> model_two_slopes <- lmer(logRT ~ group * cond + (1 | 
-+     pid) + (0 + cond_DPC | pid) + (0 + cond_UR | pid) + (1 | 
-+     item), data = maze)
-
-> VarCorr(model_two_slopes)
- Groups   Name        Std.Dev.
- pid      (Intercept) 0.184177
- pid.1    cond_DPC    0.000000
- pid.2    cond_UR     0.090245
- item     (Intercept) 0.131066
- Residual             0.269909
-
-> model_maze <- lmer(logRT ~ group * cond + (1 | pid) + 
+> model.full <- lmer(logRT ~ group * cond + (1 | pid) + 
 +     (0 + cond_UR | pid) + (1 | item), data = maze)
 
-> summary(model_maze)
+> summary(model.full)
 Linear mixed model fit by REML ['lmerMod']
 Formula: logRT ~ group * cond + (1 | pid) + (0 + cond_UR | pid) + (1 |      item)
    Data: maze
@@ -141,169 +109,176 @@ grpNS:cnDPC  0.180 -0.185 -0.340 -0.327 -0.157  0.538
 grpIB:cndUR  0.150 -0.291 -0.154 -0.135 -0.367  0.419  0.227       
 grpNS:cndUR  0.151 -0.155 -0.285 -0.136 -0.368  0.224  0.420  0.535
 
-> tab_model(model_maze, transform = NULL, show.se = TRUE, 
-+     show.stat = TRUE)
+> tab_model(model.full, transform = NULL, show.se = TRUE, 
++     show.stat = TRUE, show.r2 = FALSE)
 
-> model_maze_ml <- update(model_maze, REML = FALSE)
+> model.maineff <- lmer(logRT ~ group + cond + (1 | 
++     pid) + (0 + cond_UR | pid) + (1 | item), data = maze)
 
-> anova(update(model_maze_ml, . ~ group + cond + (1 | 
-+     pid) + (0 + cond_UR | pid) + (1 | item)), model_maze_ml)
+> anova(model.maineff, model.full)
 Data: maze
 Models:
-update(model_maze_ml, . ~ group + cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item)): logRT ~ group + cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item)
-model_maze_ml: logRT ~ group * cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item)
-                                                                                       npar    AIC    BIC  logLik -2*log(L)  Chisq Df Pr(>Chisq)    
-update(model_maze_ml, . ~ group + cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item))    9 583.18 630.38 -282.59    565.18                         
-model_maze_ml                                                                            13 571.93 640.11 -272.96    545.93 19.251  4  0.0007017 ***
+model.maineff: logRT ~ group + cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item)
+model.full: logRT ~ group * cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item)
+              npar    AIC    BIC  logLik -2*log(L)  Chisq Df Pr(>Chisq)    
+model.maineff    9 583.18 630.38 -282.59    565.18                         
+model.full      13 571.93 640.11 -272.96    545.93 19.251  4  0.0007017 ***
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
-> anova(update(model_maze_ml, . ~ cond + (1 | pid) + 
-+     (0 + cond_UR | pid) + (1 | item)), model_maze_ml)
+> model.cov <- lmer(logRT ~ group * cond + adjlen_c + 
++     lg10wf_c + (1 | pid) + (0 + cond_UR | pid) + (1 | item), 
++     data = maze)
+
+> anova(model.full, model.cov)
 Data: maze
 Models:
-update(model_maze_ml, . ~ cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item)): logRT ~ cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item)
-model_maze_ml: logRT ~ group * cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item)
-                                                                               npar    AIC    BIC  logLik -2*log(L)  Chisq Df Pr(>Chisq)    
-update(model_maze_ml, . ~ cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item))    7 585.92 622.63 -285.96    571.92                         
-model_maze_ml                                                                    13 571.93 640.11 -272.96    545.93 25.991  6  0.0002235 ***
----
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+model.full: logRT ~ group * cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item)
+model.cov: logRT ~ group * cond + adjlen_c + lg10wf_c + (1 | pid) + (0 + cond_UR | pid) + (1 | item)
+           npar    AIC    BIC  logLik -2*log(L)  Chisq Df Pr(>Chisq)
+model.full   13 571.93 640.11 -272.96    545.93                     
+model.cov    15 575.81 654.48 -272.91    545.81 0.1173  2      0.943
 
-> anova(update(model_maze_ml, . ~ group + (1 | pid) + 
-+     (0 + cond_UR | pid) + (1 | item)), model_maze_ml)
-Data: maze
-Models:
-update(model_maze_ml, . ~ group + (1 | pid) + (0 + cond_UR | pid) + (1 | item)): logRT ~ group + (1 | pid) + (0 + cond_UR | pid) + (1 | item)
-model_maze_ml: logRT ~ group * cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item)
-                                                                                npar    AIC    BIC  logLik -2*log(L)  Chisq Df Pr(>Chisq)    
-update(model_maze_ml, . ~ group + (1 | pid) + (0 + cond_UR | pid) + (1 | item))    7 596.99 633.70 -291.50    582.99                         
-model_maze_ml                                                                     13 571.93 640.11 -272.96    545.93 37.062  6  1.713e-06 ***
----
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+> effects_maze <- contrast(emmeans(model.full, ~cond | 
++     group), method = "trt.vs.ctrl", adjust = "none")
 
-> anova(model_maze_ml, update(model_maze_ml, . ~ . + 
-+     adjlen_c + lg10wf_c))
-Data: maze
-Models:
-model_maze_ml: logRT ~ group * cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item)
-update(model_maze_ml, . ~ . + adjlen_c + lg10wf_c): logRT ~ group + cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item) + adjlen_c + lg10wf_c + group:cond
-                                                   npar    AIC    BIC  logLik -2*log(L)  Chisq Df Pr(>Chisq)
-model_maze_ml                                        13 571.93 640.11 -272.96    545.93                     
-update(model_maze_ml, . ~ . + adjlen_c + lg10wf_c)   15 575.81 654.48 -272.91    545.81 0.1173  2      0.943
-
-> contrast(emmeans(model_maze, ~cond | group), method = list(`UR - RST` = c(-1, 
-+     0, 1)))
+> effects_maze
 group = NIB:
- contrast estimate     SE  df z.ratio p.value
- UR - RST    0.218 0.0758 Inf   2.873  0.0041
+ contrast  estimate     SE  df z.ratio p.value
+ DPC - RST  -0.0049 0.0730 Inf  -0.067  0.9465
+ UR - RST    0.2178 0.0758 Inf   2.873  0.0041
 
 group = IB:
- contrast estimate     SE  df z.ratio p.value
- UR - RST    0.332 0.0746 Inf   4.452 <0.0001
+ contrast  estimate     SE  df z.ratio p.value
+ DPC - RST   0.0208 0.0723 Inf   0.288  0.7731
+ UR - RST    0.3321 0.0746 Inf   4.452 <0.0001
 
 group = NS:
- contrast estimate     SE  df z.ratio p.value
- UR - RST    0.377 0.0745 Inf   5.058 <0.0001
+ contrast  estimate     SE  df z.ratio p.value
+ DPC - RST   0.1459 0.0718 Inf   2.032  0.0421
+ UR - RST    0.3770 0.0745 Inf   5.058 <0.0001
 
 Degrees-of-freedom method: asymptotic 
 
-> interaction_maze <- contrast(emmeans(model_maze, ~group * 
-+     cond), interaction = c("revpairwise", "revpairwise"), adjust = "none")
+> summary(effects_maze) %>% mutate(percent = round(100 * 
++     (exp(estimate) - 1)))
+   contrast group     estimate         SE  df    z.ratio      p.value percent
+1 DPC - RST   NIB -0.004898827 0.07304291 Inf -0.0670678 9.465277e-01       0
+2  UR - RST   NIB  0.217826042 0.07583015 Inf  2.8725520 4.071710e-03      24
+3 DPC - RST    IB  0.020832210 0.07225199 Inf  0.2883271 7.730963e-01       2
+4  UR - RST    IB  0.332058741 0.07458854 Inf  4.4518733 8.512439e-06      39
+5 DPC - RST    NS  0.145870684 0.07178173 Inf  2.0321423 4.213926e-02      16
+6  UR - RST    NS  0.376999278 0.07453341 Inf  5.0581248 4.233993e-07      46
 
-> interaction_maze
- group_revpairwise cond_revpairwise estimate     SE  df z.ratio p.value
- IB - NIB          DPC - RST          0.0257 0.0443 Inf   0.581  0.5610
- NS - NIB          DPC - RST          0.1508 0.0436 Inf   3.460  0.0005
- NS - IB           DPC - RST          0.1250 0.0422 Inf   2.961  0.0031
- IB - NIB          UR - RST           0.1142 0.0521 Inf   2.191  0.0285
- NS - NIB          UR - RST           0.1592 0.0521 Inf   3.056  0.0022
- NS - IB           UR - RST           0.0449 0.0503 Inf   0.894  0.3714
- IB - NIB          UR - DPC           0.0885 0.0524 Inf   1.690  0.0910
- NS - NIB          UR - DPC           0.0084 0.0520 Inf   0.162  0.8716
- NS - IB           UR - DPC          -0.0801 0.0503 Inf  -1.592  0.1115
+> groups_maze <- pairs(effects_maze, by = "contrast", 
++     reverse = TRUE, adjust = "none")
 
-Degrees-of-freedom method: asymptotic 
+> groups_maze
+contrast = DPC - RST:
+ contrast1 estimate     SE  df z.ratio p.value
+ IB - NIB    0.0257 0.0443 Inf   0.581  0.5610
+ NS - NIB    0.1508 0.0436 Inf   3.460  0.0005
+ NS - IB     0.1250 0.0422 Inf   2.961  0.0031
 
-> total_sd <- sqrt(sum(as.data.frame(VarCorr(model_maze_ml))$vcov))
-
-> subset(as.data.frame(interaction_maze), cond_revpairwise == 
-+     "UR - RST") %>% mutate(d = estimate/total_sd)
-  group_revpairwise cond_revpairwise   estimate         SE  df   z.ratio     p.value         d
-4          IB - NIB         UR - RST 0.11423270 0.05214399 Inf 2.1907165 0.028472311 0.3192982
-5          NS - NIB         UR - RST 0.15917324 0.05208859 Inf 3.0558175 0.002244478 0.4449141
-6           NS - IB         UR - RST 0.04494054 0.05027510 Inf 0.8938926 0.371379350 0.1256158
-
-> model_maze_items <- lmer(logRT ~ group * cond + (1 | 
-+     pid) + (0 + cond_UR | pid) + (1 + group | item), data = maze, 
-+     control = lmerControl(optimizer = "bobyqa"))
-
-> contrast(emmeans(model_maze_items, ~group * cond), 
-+     interaction = c("revpairwise", "revpairwise"), adjust = "none")
- group_revpairwise cond_revpairwise  estimate     SE  df z.ratio p.value
- IB - NIB          DPC - RST         0.026820 0.0543 Inf   0.494  0.6215
- NS - NIB          DPC - RST         0.148361 0.0892 Inf   1.663  0.0964
- NS - IB           DPC - RST         0.121541 0.0613 Inf   1.984  0.0473
- IB - NIB          UR - RST          0.108529 0.0616 Inf   1.763  0.0779
- NS - NIB          UR - RST          0.149144 0.0941 Inf   1.584  0.1131
- NS - IB           UR - RST          0.040615 0.0676 Inf   0.601  0.5480
- IB - NIB          UR - DPC          0.081709 0.0617 Inf   1.323  0.1857
- NS - NIB          UR - DPC          0.000783 0.0941 Inf   0.008  0.9934
- NS - IB           UR - DPC         -0.080926 0.0676 Inf  -1.196  0.2316
+contrast = UR - RST:
+ contrast1 estimate     SE  df z.ratio p.value
+ IB - NIB    0.1142 0.0521 Inf   2.191  0.0285
+ NS - NIB    0.1592 0.0521 Inf   3.056  0.0022
+ NS - IB     0.0449 0.0503 Inf   0.894  0.3714
 
 Degrees-of-freedom method: asymptotic 
 
-> contrast(emmeans(model_maze_items, ~cond | group), 
-+     method = list(`UR - RST` = c(-1, 0, 1)))
+> summary(groups_maze) %>% mutate(percent = round(100 * 
++     (exp(estimate) - 1)))
+  contrast1  contrast   estimate         SE  df   z.ratio      p.value percent
+1  IB - NIB DPC - RST 0.02573104 0.04426333 Inf 0.5813173 0.5610266360       3
+2  NS - NIB DPC - RST 0.15076951 0.04357272 Inf 3.4601816 0.0005398112      16
+3   NS - IB DPC - RST 0.12503847 0.04223438 Inf 2.9605852 0.0030705514      13
+4  IB - NIB  UR - RST 0.11423270 0.05214399 Inf 2.1907165 0.0284723109      12
+5  NS - NIB  UR - RST 0.15917324 0.05208859 Inf 3.0558175 0.0022444779      17
+6   NS - IB  UR - RST 0.04494054 0.05027510 Inf 0.8938926 0.3713793503       5
+
+> model.items <- lmer(logRT ~ group * cond + (1 | pid) + 
++     (0 + cond_UR | pid) + (1 + group | item), data = maze, control = lmerControl(optimizer = "bobyqa"))
+
+> effects_items <- contrast(emmeans(model.items, ~cond | 
++     group), method = "trt.vs.ctrl", adjust = "none")
+
+> effects_items
 group = NIB:
- contrast estimate     SE  df z.ratio p.value
- UR - RST    0.222 0.0812 Inf   2.740  0.0061
+ contrast  estimate     SE  df z.ratio p.value
+ DPC - RST  -0.0060 0.0783 Inf  -0.077  0.9389
+ UR - RST    0.2224 0.0812 Inf   2.740  0.0061
 
 group = IB:
- contrast estimate     SE  df z.ratio p.value
- UR - RST    0.331 0.0732 Inf   4.521 <0.0001
+ contrast  estimate     SE  df z.ratio p.value
+ DPC - RST   0.0208 0.0706 Inf   0.295  0.7680
+ UR - RST    0.3310 0.0732 Inf   4.521 <0.0001
 
 group = NS:
- contrast estimate     SE  df z.ratio p.value
- UR - RST    0.372 0.0900 Inf   4.130 <0.0001
+ contrast  estimate     SE  df z.ratio p.value
+ DPC - RST   0.1424 0.0875 Inf   1.627  0.1037
+ UR - RST    0.3716 0.0900 Inf   4.130 <0.0001
 
 Degrees-of-freedom method: asymptotic 
 
-> model_maze_raw <- lmer(rt ~ group * cond + (1 | pid) + 
+> pairs(effects_items, by = "contrast", reverse = TRUE, 
++     adjust = "none")
+contrast = DPC - RST:
+ contrast1 estimate     SE  df z.ratio p.value
+ IB - NIB    0.0268 0.0543 Inf   0.494  0.6215
+ NS - NIB    0.1484 0.0892 Inf   1.663  0.0964
+ NS - IB     0.1215 0.0613 Inf   1.984  0.0473
+
+contrast = UR - RST:
+ contrast1 estimate     SE  df z.ratio p.value
+ IB - NIB    0.1085 0.0616 Inf   1.763  0.0779
+ NS - NIB    0.1491 0.0941 Inf   1.584  0.1131
+ NS - IB     0.0406 0.0676 Inf   0.601  0.5480
+
+Degrees-of-freedom method: asymptotic 
+
+> model.raw <- lmer(rt ~ group * cond + (1 | pid) + 
 +     (0 + cond_UR | pid) + (1 | item), data = maze)
 
-> contrast(emmeans(model_maze_raw, ~group * cond), interaction = c("revpairwise", 
-+     "revpairwise"), adjust = "none")
- group_revpairwise cond_revpairwise estimate   SE  df z.ratio p.value
- IB - NIB          DPC - RST           41.95 59.9 Inf   0.701  0.4835
- NS - NIB          DPC - RST          177.67 58.9 Inf   3.015  0.0026
- NS - IB           DPC - RST          135.72 57.1 Inf   2.376  0.0175
- IB - NIB          UR - RST           149.35 91.6 Inf   1.630  0.1031
- NS - NIB          UR - RST           155.60 91.9 Inf   1.693  0.0905
- NS - IB           UR - RST             6.25 88.3 Inf   0.071  0.9436
- IB - NIB          UR - DPC           107.40 91.9 Inf   1.169  0.2424
- NS - NIB          UR - DPC           -22.07 91.8 Inf  -0.240  0.8101
- NS - IB           UR - DPC          -129.47 88.4 Inf  -1.465  0.1430
+> effects_raw <- contrast(emmeans(model.raw, ~cond | 
++     group), method = "trt.vs.ctrl", adjust = "none")
 
-Degrees-of-freedom method: asymptotic 
-
-> contrast(emmeans(model_maze_raw, ~cond | group), method = list(`UR - RST` = c(-1, 
-+     0, 1)))
+> effects_raw
 group = NIB:
- contrast estimate  SE  df z.ratio p.value
- UR - RST      295 104 Inf   2.832  0.0046
+ contrast  estimate    SE  df z.ratio p.value
+ DPC - RST   -35.71  90.7 Inf  -0.394  0.6936
+ UR - RST    294.84 104.0 Inf   2.832  0.0046
 
 group = IB:
- contrast estimate  SE  df z.ratio p.value
- UR - RST      444 101 Inf   4.399 <0.0001
+ contrast  estimate    SE  df z.ratio p.value
+ DPC - RST     6.24  89.5 Inf   0.070  0.9444
+ UR - RST    444.19 101.0 Inf   4.399 <0.0001
 
 group = NS:
- contrast estimate  SE  df z.ratio p.value
- UR - RST      450 101 Inf   4.451 <0.0001
+ contrast  estimate    SE  df z.ratio p.value
+ DPC - RST   141.95  88.8 Inf   1.599  0.1099
+ UR - RST    450.44 101.0 Inf   4.451 <0.0001
 
 Degrees-of-freedom method: asymptotic 
 
-> fig3 <- as.data.frame(emmeans(model_maze, ~cond | 
+> pairs(effects_raw, by = "contrast", reverse = TRUE, 
++     adjust = "none")
+contrast = DPC - RST:
+ contrast1 estimate   SE  df z.ratio p.value
+ IB - NIB     41.95 59.9 Inf   0.701  0.4835
+ NS - NIB    177.67 58.9 Inf   3.015  0.0026
+ NS - IB     135.72 57.1 Inf   2.376  0.0175
+
+contrast = UR - RST:
+ contrast1 estimate   SE  df z.ratio p.value
+ IB - NIB    149.35 91.6 Inf   1.630  0.1031
+ NS - NIB    155.60 91.9 Inf   1.693  0.0905
+ NS - IB       6.25 88.3 Inf   0.071  0.9436
+
+Degrees-of-freedom method: asymptotic 
+
+> fig3 <- as.data.frame(emmeans(model.full, ~cond | 
 +     group)) %>% mutate(rt = exp(emmean), lower = exp(asymp.LCL), 
 +     upper = exp(asymp.UCL))
 
@@ -339,9 +314,8 @@ Degrees-of-freedom method: asymptotic
 [1] 1447
 
 > judg %>% group_by(group, cond) %>% summarise(mean = mean(score), 
-+     median = median(score)) %>% print()
++     median = median(score), .groups = "drop") %>% print()
 # A tibble: 9 × 4
-# Groups:   group [3]
   group cond   mean median
   <fct> <fct> <dbl>  <dbl>
 1 NIB   RST    4.28      5
@@ -365,10 +339,10 @@ Degrees-of-freedom method: asymptotic
 +     RST = "#00BA38", UR = "#F8766D")) + labs(x = "Score", y = "Proportion", 
 +     fill = "Construction") + theme_minimal()
 
-> model_judg <- clmm(rating ~ group * cond + (1 | pid) + 
+> model.judg <- clmm(rating ~ group * cond + (1 | pid) + 
 +     (1 | item), data = judg)
 
-> summary(model_judg)
+> summary(model.judg)
 Cumulative Link Mixed Model fitted with the Laplace approximation
 
 formula: rating ~ group * cond + (1 | pid) + (1 | item)
@@ -403,51 +377,26 @@ Threshold coefficients:
 3|4  -1.5275     0.3152  -4.847
 4|5  -0.1888     0.3117  -0.606
 
-> tab_model(model_judg, show.se = TRUE, show.stat = TRUE)
+> tab_model(model.judg, show.se = TRUE, show.stat = TRUE, 
++     show.r2 = FALSE)
 
-> anova(clmm(rating ~ group + cond + (1 | pid) + (1 | 
-+     item), data = judg), model_judg)
+> model.judg.maineff <- clmm(rating ~ group + cond + 
++     (1 | pid) + (1 | item), data = judg)
+
+> anova(model.judg.maineff, model.judg)
 Likelihood ratio tests of cumulative link models:
  
-                                                                  formula:                                       link: threshold:
-clmm(rating ~ group + cond + (1 | pid) + (1 | item), data = judg) rating ~ group + cond + (1 | pid) + (1 | item) logit flexible  
-model_judg                                                        rating ~ group * cond + (1 | pid) + (1 | item) logit flexible  
+                   formula:                                       link: threshold:
+model.judg.maineff rating ~ group + cond + (1 | pid) + (1 | item) logit flexible  
+model.judg         rating ~ group * cond + (1 | pid) + (1 | item) logit flexible  
 
-                                                                  no.par    AIC  logLik LR.stat df Pr(>Chisq)    
-clmm(rating ~ group + cond + (1 | pid) + (1 | item), data = judg)     10 3114.0 -1547.0                          
-model_judg                                                            14 3072.7 -1522.3  49.342  4  4.953e-10 ***
+                   no.par    AIC  logLik LR.stat df Pr(>Chisq)    
+model.judg.maineff     10 3114.0 -1547.0                          
+model.judg             14 3072.7 -1522.3  49.342  4  4.953e-10 ***
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
-> anova(clmm(rating ~ cond + (1 | pid) + (1 | item), 
-+     data = judg), model_judg)
-Likelihood ratio tests of cumulative link models:
- 
-                                                          formula:                                       link: threshold:
-clmm(rating ~ cond + (1 | pid) + (1 | item), data = judg) rating ~ cond + (1 | pid) + (1 | item)         logit flexible  
-model_judg                                                rating ~ group * cond + (1 | pid) + (1 | item) logit flexible  
-
-                                                          no.par    AIC  logLik LR.stat df Pr(>Chisq)    
-clmm(rating ~ cond + (1 | pid) + (1 | item), data = judg)      8 3124.4 -1554.2                          
-model_judg                                                    14 3072.7 -1522.3  63.726  6  7.849e-12 ***
----
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-> anova(clmm(rating ~ group + (1 | pid) + (1 | item), 
-+     data = judg), model_judg)
-Likelihood ratio tests of cumulative link models:
- 
-                                                           formula:                                       link: threshold:
-clmm(rating ~ group + (1 | pid) + (1 | item), data = judg) rating ~ group + (1 | pid) + (1 | item)        logit flexible  
-model_judg                                                 rating ~ group * cond + (1 | pid) + (1 | item) logit flexible  
-
-                                                           no.par    AIC  logLik LR.stat df Pr(>Chisq)    
-clmm(rating ~ group + (1 | pid) + (1 | item), data = judg)      8 3142.2 -1563.1                          
-model_judg                                                     14 3072.7 -1522.3  81.513  6  1.739e-15 ***
----
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-> pairs(emmeans(model_judg, ~group | cond))
+> pairs(emmeans(model.judg, ~group | cond))
 cond = RST:
  contrast estimate    SE  df z.ratio p.value
  NIB - IB   -0.788 0.393 Inf  -2.003  0.1114
@@ -468,7 +417,7 @@ cond = DPC:
 
 P value adjustment: tukey method for comparing a family of 3 estimates 
 
-> pairs(emmeans(model_judg, ~cond | group))
+> pairs(emmeans(model.judg, ~cond | group))
 group = NIB:
  contrast  estimate    SE  df z.ratio p.value
  RST - UR     0.650 0.302 Inf   2.153  0.0795
@@ -489,10 +438,28 @@ group = NS:
 
 P value adjustment: tukey method for comparing a family of 3 estimates 
 
-> model_judg_slopes <- clmm(rating ~ group * cond + 
+> effects_judg <- contrast(emmeans(model.judg, ~cond | 
++     group), method = "trt.vs.ctrl", adjust = "none")
+
+> pairs(effects_judg, by = "contrast", reverse = TRUE, 
++     adjust = "none")
+contrast = UR - RST:
+ contrast1 estimate    SE  df z.ratio p.value
+ IB - NIB    -0.159 0.335 Inf  -0.474  0.6353
+ NS - NIB    -1.959 0.314 Inf  -6.247 <0.0001
+ NS - IB     -1.800 0.334 Inf  -5.383 <0.0001
+
+contrast = DPC - RST:
+ contrast1 estimate    SE  df z.ratio p.value
+ IB - NIB    -0.438 0.373 Inf  -1.175  0.2399
+ NS - NIB    -1.197 0.339 Inf  -3.530  0.0004
+ NS - IB     -0.759 0.360 Inf  -2.108  0.0350
+
+
+> model.judg.slopes <- clmm(rating ~ group * cond + 
 +     (1 + cond | pid) + (1 + group | item), data = judg)
 
-> pairs(emmeans(model_judg_slopes, ~cond | group))
+> pairs(emmeans(model.judg.slopes, ~cond | group))
 group = NIB:
  contrast  estimate    SE  df z.ratio p.value
  RST - UR     0.729 0.422 Inf   1.728  0.1947
@@ -513,47 +480,7 @@ group = NS:
 
 P value adjustment: tukey method for comparing a family of 3 estimates 
 
-> judg <- judg %>% group_by(pid) %>% mutate(z = if (sd(score) > 
-+     0) (score - mean(score))/sd(score) else 0) %>% ungroup() %>% 
-+     mutate(cond_DPC = as.numeric(cond == "DPC"), cond_UR = as.numeric(cond == 
-+         "UR"))
-
-> model_z <- lmer(z ~ group * cond + (1 | pid) + (0 + 
-+     cond_DPC | pid) + (0 + cond_UR | pid) + (1 | item), data = judg, 
-+     REML = FALSE)
-
-> anova(update(model_z, . ~ group + cond + (1 | pid) + 
-+     (0 + cond_DPC | pid) + (0 + cond_UR | pid) + (1 | item)), 
-+     model_z)
-Data: judg
-Models:
-update(model_z, . ~ group + cond + (1 | pid) + (0 + cond_DPC | pid) + (0 + cond_UR | pid) + (1 | item)): z ~ group + cond + (1 | pid) + (0 + cond_DPC | pid) + (0 + cond_UR | pid) + (1 | item)
-model_z: z ~ group * cond + (1 | pid) + (0 + cond_DPC | pid) + (0 + cond_UR | pid) + (1 | item)
-                                                                                                        npar    AIC    BIC  logLik -2*log(L)  Chisq Df
-update(model_z, . ~ group + cond + (1 | pid) + (0 + cond_DPC | pid) + (0 + cond_UR | pid) + (1 | item))   10 3798.4 3851.2 -1889.2    3778.4          
-model_z                                                                                                   14 3752.4 3826.3 -1862.2    3724.4 53.999  4
-                                                                                                        Pr(>Chisq)    
-update(model_z, . ~ group + cond + (1 | pid) + (0 + cond_DPC | pid) + (0 + cond_UR | pid) + (1 | item))               
-model_z                                                                                                  5.265e-11 ***
----
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
-
-> contrast(emmeans(model_z, ~group * cond), interaction = c("revpairwise", 
-+     "revpairwise"), adjust = "none")
- group_revpairwise cond_revpairwise estimate    SE  df z.ratio p.value
- IB - NIB          UR - RST           0.0212 0.145 Inf   0.146  0.8840
- NS - NIB          UR - RST          -0.8792 0.144 Inf  -6.100 <0.0001
- NS - IB           UR - RST          -0.9004 0.142 Inf  -6.344 <0.0001
- IB - NIB          DPC - RST         -0.3626 0.137 Inf  -2.645  0.0082
- NS - NIB          DPC - RST         -0.5455 0.137 Inf  -3.968 <0.0001
- NS - IB           DPC - RST         -0.1829 0.134 Inf  -1.365  0.1721
- IB - NIB          DPC - UR          -0.3838 0.144 Inf  -2.658  0.0079
- NS - NIB          DPC - UR           0.3337 0.143 Inf   2.334  0.0196
- NS - IB           DPC - UR           0.7175 0.141 Inf   5.091 <0.0001
-
-Degrees-of-freedom method: asymptotic 
-
-> fig6 <- as.data.frame(emmeans(model_judg, ~group * 
+> fig6 <- as.data.frame(emmeans(model.judg, ~group * 
 +     cond, mode = "mean.class"))
 
 > ggplot(fig6, aes(x = cond, y = mean.class, colour = group, 

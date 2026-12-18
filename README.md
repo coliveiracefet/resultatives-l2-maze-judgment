@@ -56,7 +56,7 @@ Each frame shows the two words presented on screen, as written in the DMDX file.
 
 ## Software
 
-R 4.6.0 with dplyr, ggplot2, lme4, emmeans, ordinal, sjPlot and MASS.
+R 4.6.0 with dplyr, ggplot2, lme4, emmeans, ordinal and sjPlot.
 
 ## Privacy
 
