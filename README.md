@@ -2,7 +2,7 @@
 
 Data, materials and analysis script for the article "Sensitivity to resultative predicate constraints in L2 English: Offline and online measures by immersed and non-immersed bilinguals".
 
-Running `Rscript analysis/analysis.R` from the repository root reproduces the models, tests and tables reported in the article, and Figures 3 and 6. The output of a full run is in `analysis/analysis_output.txt`.
+Open `resultatives.Rproj` in RStudio and run `analysis/analysis.R` line by line. The script holds only what is reported in the article: the models, tests and tables, and Figures 2 to 6. The output of a full run is in `analysis/analysis_output.txt`.
 
 ## Design
 
@@ -26,9 +26,9 @@ The critical word is the sentence-final adjective.
 | `materials/maze_target_items_raw_frames.csv` | The six frames of each maze target item, with the distractor shown in each frame |
 | `materials/judgment_target_items.csv` | The 24 target sentences of the judgment task |
 | `materials/*_DMDX_script*.txt` | Full DMDX item files (instructions, training, target and filler items), converted from RTF to plain text |
+| `resultatives.Rproj` | RStudio project (sets the working directory to the repository root) |
 | `analysis/analysis.R` | Analysis script |
 | `analysis/analysis_output.txt` | Output of a full run |
-| `figures/` | Figures 3 and 6, as written by the script |
 
 ## Variables
 
@@ -56,7 +56,7 @@ Each frame shows the two words presented on screen, as written in the DMDX file.
 
 ## Software
 
-R 4.6.0 with lme4, lmerTest, emmeans, ordinal, performance and ggplot2. The script prints the R and package versions at the start of its output.
+R 4.6.0 with dplyr, ggplot2, lme4, emmeans, ordinal, sjPlot and MASS.
 
 ## Privacy
 
