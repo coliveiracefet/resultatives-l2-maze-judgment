@@ -1,0 +1,25 @@
+item,construction,sentence
+101,RST,Paul cleaned the metal and hammered it flat.
+201,RST,The waiter tidied the table and wiped it clean
+301,RST,Lucy checked the window and pulled it shut.
+401,RST,Laura painted her nail and blew it dry.
+501,RST,The driver opened the tank and filled it full.
+601,RST,The artist cut the wood and sanded it smooth.
+701,RST,The plumber cleaned the pool and drained it empty.
+801,RST,The fireman tied the rope and pulled it straight.
+104,UR,The baby grabbed the paper and crushed it small.
+204,UR,Ursula selected a horse and trained it tired.
+304,UR,Tara cut the nail and painted it beautiful.
+404,UR,The singer dyed her hair and washed it shiny.
+504,UR,Josh found a spoon and twisted it broken.
+604,UR,Rachel bought a cat and fed it sick.
+704,UR,The vet hugged the dog and patted it sleepy.
+804,UR,The maid swept the floor and watered it slippery.
+103,DPC,The chef cut the salmon and ate it raw.
+203,DPC,James lost the dog and found it dead.
+303,DPC,Junior lost his phone and found it broken.
+403,DPC,The cat caught the mouse and ate it alive.
+503,DPC,The student bought a pizza and ate it cold.
+603,DPC,Ron unloaded the box and brought it empty.
+703,DPC,The athlete soaked his t-shirt and used it wet.
+803,DPC,Rose prepared the coffee and drank it hot.

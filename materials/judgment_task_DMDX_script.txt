@@ -1,0 +1,261 @@
+<vm 1366 768 768 32 60> <n 96> <s 12> <fd 240> <d -1> <t 5000> <nfb> <cr> <id "Teclado"> <umr> <mr "+Enter"> <zil> <zor> <vzk +1> <vzk +2> <vzk +3> <vzk +4> <vzk +5> <umpr> <umnr> <mpr +1><mpr +2><mpr +3><mpr +4><mpr +5>
+
+
+
+    $
+
+000 <ln -7>"Hello!”, <ln -5> “This is an acceptability judgment task.”,  <ln -3> “In this task you will see a group of sentences”, <ln -1> “and you are supposed to tell how acceptable and natural the structure”, <ln 1> “ of each sentence sounds to you.”, <ln 9> “Press ENTER to start the instructions.";
+
+000 <ln -7>"It’s important to remember that there are no incorrect answers in this kind of test.”,  <ln -5>" The evaluation is completely subjective”, <ln -4> “and it should reflect your perception in relation to the naturalness of each sentence.”, <ln -1>” All judgments should be done as quickly as possible.”, <ln 1>“ You will read the sentence and assign it a grade in only 5 seconds”, <ln 9> “ Press ENTER to continue.”;
+
+000 <ln -7>"In order to judge the sentences”, <ln -5>“you will choose a level of classification.", <ln -3>“There are 5 possible levels.", <ln -1>“for you to classify the sentences.”, <ln 9>“ Press ENTER to continue LEVELS OF CLASSIFICATION.”;
+
+000 <ln -7>"LEVELS OF CLASSIFICATION:”, <ln -5>"1= Totally unacceptable”, <ln -3>" 2= Very ill-formed, almost unacceptable”, <ln -1> “3= Ill-formed, but maybe acceptable.”, <ln 1> “4= Slightly ill-formed, almost perfect”, <ln 3> “5= Totally perfect”, <ln 9>“ Press ENTER to continue.”;
+
+000 <ln -7>"There are no correct or incorrect judgments in this task.”, <ln -5>"Our goal is to understand how people judge”, <ln -3>" the sentences that you will see.”,<ln 9>“ Press ENTER to continue.";
+
+000 <ln -7>"However, you will have a time limit to judge the sentences.”, <ln -5> “This time limit will be 5 seconds for each sentence.”, <ln 9> “Press ENTER to continue.";
+
+000 <ln -7>"If you press the key with the classification number,”, <ln -5>“namely, 1, 2, 3, 4, or 5,”, <ln -3>"you will move to the next sentence”, <ln -1>"in less than 5 seconds.”,<ln 9> “Press ENTER to continue.";
+
+000 <ln -7>"However, if you do not press they key with the classification number”, <ln -5>“within the limit of 5 seconds,”, <ln -3>"you will be automatically presented to the next sentence”, <ln -1>"Try not to leave sentences without judgments.”, <ln 1>"Be quick!”,<ln 9> “Press ENTER to continue.";
+
+000 <ln -7>"The LEVELS OF CLASSIFICATION are:”, <ln -5>"1= Totally unacceptable”, <ln -3>" 2= Very ill-formed, almost unacceptable”, <ln -1> “3= Ill-formed, but maybe acceptable.”, <ln 1> “4= Slightly ill-formed, almost perfect.”, <ln 3> “5= Totally perfect”, <ln 9>“ Press ENTER to continue.”;
+
+000 <ln -1>"Let’s practice the task with some examples.”, <ln 7> “Press ENTER to start the practice.";
+
++8800 *<ln -3>"This sentence is only an example for you to practice.", <ln 3> ”Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++8800 *<ln -3>"This example are only to practice one sentence?", <ln 3> ”Judgment: type 1 or 2 or 3 or 4 or 5”;
+
++8800 *<ln -3>"You very likes this subject they are talking about.", <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”;   
+
++8800 *<ln -3>"The children were playing on the sofa with their family.", <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”;     
+
++8800 *<ln -3>"John told Anthony the end of that interesting book? ", <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”;
+
++8800 *<ln -3>"That famous woman invited us over for dinner.", <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++8800 *<ln -3>"The policeman arrived quickly at crime scene", <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++8800 *<ln -3>"The little girl hugged and kissed her mommy.", <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”;
+
++8800 *<ln -3>"What books did the professor ask the students to read? ", <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++8800 *<ln -3>"A criminal broke into my father’s store last night", <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
+000 <ln -3>"This is the end of the practice session.”, <ln 3> “Now we will start the real task.", <ln 7> “Press ENTER to start the task”; 
+
++8800 *<ln -3>"The children were scared due to the vampire story.", <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++8800 *<ln -3>"The engineer’s son passed the entrance exam.", <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”;
+
++8800 *<ln -3>" She that friend you talking too yesterday?", <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++8800 *<ln -3>"The soldiers were haven’t cars this year.", <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
+    $
+
++101 *<ln -3>” Paul cleaned the metal and hammered it flat.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++102 *<ln -3>” Mary dyed her hair and cut it short.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++103 *<ln -3>” The chef cut the salmon and ate it raw.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”;
+
++104 *<ln -3>” The baby grabbed the paper and crushed it small.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”;  
+
++105 *<ln -3>” Ever since Nick traveled to Europe he studies French.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++106 *<ln -3>” The teacher like the school very much.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++107 *<ln -3>” The neighbor donated the kids a bike.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++108 *<ln -3>” Tim showed the students his project.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++109 *<ln -3>” The coach ran the athletes this morning.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++110 *<ln -3>” That can crushes easily.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++111 *<ln -3>” Jansen likes to play the guitar.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++112 *<ln -3>”I likes dogs that don’t bark.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++201 *<ln -3>” The waiter tidied the table and wiped it clean”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++202 *<ln -3>” Kate wore her shoe and tidied it tight.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++203 *<ln -3>” James lost the dog and found it dead.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++204 *<ln -3>” Ursula selected a horse and trained it tired.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++205 *<ln -3>” Ever since David was a child he speaks English.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++206 *<ln -3>” The professor receive a lot of invitations.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++207 *<ln -3>” Joe presented his son a motorbike.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++208 *<ln -3>” Anthony sold his colleague a game.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++209 *<ln -3>” The girl walked her dog this afternoon.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++210 *<ln -3>” Your text reads easily.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++211 *<ln -3>” Jake hates math and history.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++212 *<ln -3>” We likes to work in a bank.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”;
+
++301 *<ln -3>” Lucy checked the window and pulled it shut.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++302 *<ln -3>” The cook got the cheese and sliced it thin.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++303 *<ln -3>” Junior lost his phone and found it broken.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++304 *<ln -3>” Tara cut the nail and painted it beautiful.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++305 *<ln -3>” Ever since my sister got married she cooks dinner.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++306 *<ln -3>” The politician have lunch at home everyday.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++307 *<ln -3>” Mary delivered Josh the pizza.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++308 *<ln -3>” Lindsay sent her aunt a letter.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++309 *<ln -3>” Nelson swam his dog last weekend.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++310 *<ln -3>” This oven cleans easily.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++311 *<ln -3>” Alan studies Italian everyday.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++312 *<ln -3>” I plays football twice a week.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++401 *<ln -3>” Laura painted her nail and blew it dry.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++402 *<ln -3>” John roasted the meat and cut it thick.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++403 *<ln -3>” The cat caught the mouse and ate it alive.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++404 *<ln -3>” The singer dyed her hair and washed it shiny.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++405 *<ln -3>” Ever since my cousin moved house he plays soccer.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++406 *<ln -3>” The mayor practice sports during the evening.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++407 *<ln -3>” Megan purchased her mother a necklace.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++408 *<ln -3>” Charles offered his niece a job.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++409 *<ln -3>” Kyle leaped the pony this morning.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++410 *<ln -3>” My car drives easily.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++411 *<ln -3>” Hans speaks German very well.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++412 *<ln -3>” We plays video game on my computer.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++501 *<ln -3>” The driver opened the tank and filled it full.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++502 *<ln -3>” The mom washed the parsley and chopped it fine.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++503 *<ln -3>” The student bought a pizza and ate it cold.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++504 *<ln -3>” Josh found a spoon and twisted it broken.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++505 *<ln -3>” Ever since my father graduated he sells cars.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++506 *<ln -3>” Tony drink beer with his friends on weekends.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++507 *<ln -3>” The director explained the trainee the problem.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++508 *<ln -3>” The student gave the teacher an apple.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++509 *<ln -3>” Keith flew the balloons last week.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++510 *<ln -3>” Your product sells easily.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++511 *<ln -3>” The president loves his brother and his sister.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++512 *<ln -3>” I has no trouble with my enemies.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++601 *<ln -3>” The artist cut the wood and sanded it smooth.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++602 *<ln -3>” The child took the paper and cut it round.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++603 *<ln -3>” Ron unloaded the box and brought it empty.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++604 *<ln -3>” Rachel bought a cat and fed it sick.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++605 *<ln -3>” Ever since Adam became famous he smokes cigars.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++606 *<ln -3>” Taylor eat pizza with his family on Sundays.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++607 *<ln -3>” The manager reported the director the accident.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++608 *<ln -3>” The father forwarded his son an e-mail.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++609 *<ln -3>” Wesley jumped his cat today.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++610 *<ln -3>” My sister terrifies easily.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++611 *<ln -3>” The kid plays video game every weekend.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++612 *<ln -3>” We has no school tomorrow morning.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++701 *<ln -3>” The plumber cleaned the pool and drained it empty.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++702 *<ln -3>” Julia combed her hair and tied it high.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++703 *<ln -3>” The athlete soaked his t-shirt and used it wet.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++704 *<ln -3>” The vet hugged the dog and patted it sleepy.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++705 *<ln -3>” Ever since Mike sold his car he takes the bus.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++706 *<ln -3>” Louis see his friends from school every August.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++707 *<ln -3>” Watson whispered his friend a joke.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++708 *<ln -3>” The mother told her daughter a story.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++709 *<ln -3>” Hans marched the soldiers yesterday.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++710 *<ln -3>” This book translates easily.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++711 *<ln -3>” The student uses the computer at night.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++712 *<ln -3>” I eats all my calories at dinner.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++801 *<ln -3>” The fireman tied the rope and pulled it straight.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++802 *<ln -3>” The mother dyed her hair and cut it layered.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++803 *<ln -3>” Rose prepared the coffee and drank it hot.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++804 *<ln -3>” The maid swept the floor and watered it slippery.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++805 *<ln -3>” Ever since my son bought a computer he plays RPG.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++806 *<ln -3>” Lucca buy coffee when he feel sleepy at work.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++807 *<ln -3>” The coach carried Lee the ball.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++808 *<ln -3>” The club awarded the player a prize.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++809 *<ln -3>” The driver raced his car last night.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++810 *<ln -3>” That umbrella folds up easily.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++811 *<ln -3>” The pilot drinks coffee in the morning.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
++812 *<ln -3>” We eats a lot of fish with vegetables.”, <ln 3> ” Judgment: type 1 or 2 or 3 or 4 or 5”; 
+
+
+
+    $
+
+    000 “Fim das tarefas. Obrigado por sua participação!”;
+
+    $
+
+
+
+

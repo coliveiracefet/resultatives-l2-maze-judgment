@@ -1,0 +1,2697 @@
+ <vm 1366 768 768 32 60> <n 153> <s 9> <g 15><d 0><fd 30><nfb> <id "Keyboard"> <umr> <mr "+Enter"> <mpr "+Space"> <nfbt> <cr> <mpr "+Right Shift"> <mnr "+Left Shift”> <AbortItemKeyName "+N">
+
+$
+
+000 <ln -5>"Hello!”, <ln -1> “You will now receive the instructions for this experiment.”, <ln 7> “Press ENTER to start the instructions.";
+
+000 <ln -3>"In this task you will form sentences,”, <ln -1> “through a maze made of pairs of words”, <ln 1> “which will be displayed in the screen.”, <ln 7>“ Press ENTER to continue.";
+
+000 <ln -3>"You should select,”, <ln -1> “for each of the pairs,”, <ln 1> “ the word that best fits the sentence being formed.”, <ln 7>“ Press ENTER to continue.”;
+
+000 <ln -5>"Before each sentence,”, <ln -3> “you will see the following message a few seconds:", <ln -1>"Get Ready!”, <ln 3> “It indicates that the task is about to start.”, <ln 7>“ Press ENTER to continue.";
+
+000 <ln -5>"Each sentence starts as the example below:”, <ln -3> “This x-x-x", <ln -1>"It indicates that there is only one possible choice,”, <ln 1> “the word on the left: This.”, <ln 7>“ Press ENTER to continue.";
+
+000 <ln -5>"This x-x-x”, <ln -1> “To choose the word on the left, This,", <ln 1> " press the RED button.”, <ln 7>“ Press ENTER to continue.";
+
+000 <ln -5>"From this point, you will start to choose:”, <ln -3> “some task", <ln 1>"The word that best fits this sentence is on the right, isn’t it?”, <ln 3> “So it should be chosen.”, <ln 7>“ Press ENTER to continue.";
+
+000 <ln -5>" some task”, <ln -1> “To choose the word on the right, task,", <ln 1> " you should press the GREEN button.”, <ln 7>“ Press ENTER to continue.";
+
+000 <ln -5> “some task”, <ln -3> “If you had pressed the RED button instead”, <ln -1> “you would see the following message:”, <ln 1> “INCORRECT!”, <ln 5> “Then you would automatically start a new sentence.”, <ln 7>“ Press ENTER to continue.";
+
+000 <ln -3> “If you form a sentence correctly,”, <ln -1> “you will see the following message:”, <ln 1> “CORRECT!”, <ln 7>“ Press ENTER to continue.";
+
+000 <ln -3>"Your goal is to read the sentence as naturally as you can”, <ln -1>" trying not to be slow.”, <ln 7>“ Press ENTER to continue.”;
+
+000 <ln -5> “After reading a sentence, you will receive the following signal:”, <ln -3> “‘Get Ready!’”, <ln -1> “and the next sentence will be displayed automatically”, <ln 1> “At the end of the task,”, <ln 3> “you will be told the task is over.”, <ln 7>“ Press ENTER to continue.";
+
+000 <ln -1>"Let’s practice with some examples!”, <ln 7> “Press ENTER to start the pratice.";
+
+ 
+
+=8800  %75"Get Ready!"/ * "This task x-x-x"c;
+
++8800 * "of me consists in"<BranchIfWrong 251> c;
+
++8800 * "soccer forming"<BranchIfWrong 251> c;
+
+-8800 * "sentences believe"<BranchIfWrong 251> c;
+
++8800 * "not us by choosing"<BranchIfWrong 251> c;
+
+-8800 * "words. jumped."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=8800  %75"Get Ready!"/ * "x-x-x You will"c;
+
++8800 * "bars press"<BranchIfWrong 251> c;
+
+-8800 * "the key two years"<BranchIfWrong 251> c;
+
++8800 * "am to"<BranchIfWrong 251> c;
+
++8800 * "go choose"<BranchIfWrong 251> c;
+
+-8800 * "a sentence. due tomorrow."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=8800  %75"Get Ready!"/ * "That x-x-x"c;
+
++8800 * "eleven famous"<BranchIfWrong 251> c;
+
++8800 * "computers athlete"<BranchIfWrong 251> c;
+
+-8800 * "received good"<BranchIfWrong 251> c;
+
++8800 * "I do a big"<BranchIfWrong 251> c;
+
+-8800 * "salary. reads."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+=8800  %75"Get Ready!"/ * "x-x-x The powerful"c;
+
+-8800 * "king your"<BranchIfWrong 251> c;
+
++8800 * "science wanted"<BranchIfWrong 251> c;
+
++8800 * "with plants to kill"<BranchIfWrong 251> c;
+
+-8800 * "all jobs"<BranchIfWrong 251> c;
+
++8800 * "tomorrow. betrayers."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+=8800  %75"Get Ready!"/ * "x-x-x That old"c;
+
+-8800 * "lady today"<BranchIfWrong 251> c;
+
++8800 * "charger asked for"<BranchIfWrong 251> c;
+
+-8800 * "a small however"<BranchIfWrong 251> c;
+
++8800 * "writes glass"<BranchIfWrong 251> c;
+
+-8800 * "of wine. with us."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+=8800  %75"Get Ready!"/ * "Mary x-x-x"c;
+
++8800 * "music let"<BranchIfWrong 251> c;
+
+-8800 * "her phone with him"<BranchIfWrong 251> c;
+
++8800 * "a while fall in"<BranchIfWrong 251> c;
+
+-8800 * "the sink to China"<BranchIfWrong 251> c;
+
+-8800 * "today. fair."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+=8800  %75"Get Ready!"/ * "x-x-x The famous"c;
+
++8800 * "tomorrow artist"<BranchIfWrong 251> c;
+
+-8800 * "was gone"<BranchIfWrong 251> c;
+
+-8800 * "seen in will go"<BranchIfWrong 251> c;
+
++8800 * "mouse bathing"<BranchIfWrong 251> c;
+
+-8800 * "suits. elbows."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+=8800  %75"Get Ready!"/ * "That x-x-x"c;
+
++8800 * "some woman"<BranchIfWrong 251> c;
+
++8800 * "sir was"<BranchIfWrong 251> c;
+
+-8800 * "mad at cables"<BranchIfWrong 251> c;
+
++8800 * "coma the immigrants"<BranchIfWrong 251> c;
+
+-8800 * "deported. walked."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+=8800  %75"Get Ready!"/ * "John x-x-x"c;
+
+-8800 * "ran eyes"<BranchIfWrong 251> c;
+
++8800 * "human away"<BranchIfWrong 251> c;
+
++8800 * "dinner through"<BranchIfWrong 251> c;
+
+-8800 * "that subject"<BranchIfWrong 251> c;
+
+-8800 * "backstreet. eggs."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=8800  %75"Get Ready!"/ * "x-x-x The new"c;
+
+-8800 * "soap opera look foward"<BranchIfWrong 251> c;
+
+-8800 * "has this"<BranchIfWrong 251> c;
+
++8800 * "of life an interesting"<BranchIfWrong 251> c;
+
++8800 * "or music and different"<BranchIfWrong 251> c;
+
+-8800 * "plot. traveled."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 0> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+0 <ln -3>" This is the end of the trainning session.”, <ln 3> “You will start the real task now.", <ln 7> “Press ENTER to start the task.” ;
+
+$
+
+=1301  %75"Get Ready!"/ * "x-x-x The cook"c;
+
++1302 * "newer twisted"<BranchIfWrong 251> c;
+
+-1303 * "the spoon going"<BranchIfWrong 251> c;
+
++1304 * "am and"<BranchIfWrong 251> c;
+
++1305 * "to run hammered it"<BranchIfWrong 251> c;
+
+-1306 * "flat. mommy."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1311  %75"Get Ready!"/ * "The man x-x-x "c;
+
++1312 * "people cut"<BranchIfWrong 251> c;
+
+-1313 * "the carrot look for"<BranchIfWrong 251> c;
+
+-1314 * "and knee"<BranchIfWrong 251> c;
+
++1315 * "for her ate it"<BranchIfWrong 251> c;
+
+-1316 * "raw. hug."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1321  %75"Get Ready!"/ * "The boy x-x-x "c;
+
+-1322 * "held daughter"<BranchIfWrong 251> c;
+
++1323 * "blew the can"<BranchIfWrong 251> c;
+
+-1324 * "and garage"<BranchIfWrong 251> c;
+
++1325 * "by bus crushed it "<BranchIfWrong 251> c;
+
++1326 * "tomorrow. small."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1331  %75"Get Ready!"/ * "x-x-x The Russian "c;
+
+-1332 * "astronaut therefore"<BranchIfWrong 251> c;
+
++1333 * "cows walked"<BranchIfWrong 251> c;
+
+-1334 * "and were"<BranchIfWrong 251> c;
+
+-1335 * "ran pretty"<BranchIfWrong 251> c;
+
++1336 * "at us. in Mars."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+=1341  %75"Get Ready!"/ * " x-x-x Yesterday"c;
+
++1342 * "likes flowers"<BranchIfWrong 251> c;
+
+-1343 * "died womam"<BranchIfWrong 251> c;
+
+-1344 * "in my at them"<BranchIfWrong 251> c;
+
++1345 * "loves backyard"<BranchIfWrong 251> c;
+
++1346 * "goat. again."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+=1351  %75"Get Ready!"/ * "Scientists x-x-x"c;
+
+-1352 * "invented fish"<BranchIfWrong 251> c;
+
+-1353 * "a vacine for crime"<BranchIfWrong 251> c;
+
+-1354 * "that nor"<BranchIfWrong 251> c;
+
++1355 * "with me will help"<BranchIfWrong 251> c;
+
+-1356 * "the elderly. in airport."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+=1361  %75"Get Ready!"/ * "x-x-x The young"c;
+
++1362 * "newer man"<BranchIfWrong 251> c;
+
+-1363 * "wants aluminium"<BranchIfWrong 251> c;
+
++1364 * "of hers an apple"<BranchIfWrong 251> c;
+
++1365 * "hi or"<BranchIfWrong 251> c;
+
+-1366 * "a banana. to mother."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+=1371  %75"Get Ready!"/ * "x-x-x The woman"c;
+
++1372 * "boy donated"<BranchIfWrong 251> c;
+
+-1373 * "the student running"<BranchIfWrong 251> c;
+
++1374 * "string a laptop"<BranchIfWrong 251> c;
+
++1375 * "loved last"<BranchIfWrong 251> c;
+
+-1376 * "week. at daddy."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1381  %75"Get Ready!"/ * "The students x-x-x "c;
+
++1382 * "atomic showed"<BranchIfWrong 251> c;
+
+-1383 * "the teacher let’s"<BranchIfWrong 251> c;
+
+-1384 * "the paper decline"<BranchIfWrong 251> c;
+
++1385 * "peril after"<BranchIfWrong 251> c;
+
+-1386 * "class. shadowing."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1401  %75"Get Ready!"/ * "The driver x-x-x"c;
+
+-1402 * "watered photographer"<BranchIfWrong 251> c;
+
++1403 * "kicked the car"<BranchIfWrong 251> c;
+
+-1404 * "and will"<BranchIfWrong 251> c;
+
++1405 * "saturn wiped it"<BranchIfWrong 251> c;
+
+-1406 * "clean. rocks."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1411  %75"Get Ready!"/ * "x-x-x The fireman"c;
+
+-1412 * "heard ours"<BranchIfWrong 251> c;
+
++1413 * "show up the cat"<BranchIfWrong 251> c;
+
+-1414 * "and bat"<BranchIfWrong 251> c;
+
++1415 * "given us found it"<BranchIfWrong 251> c;
+
++1416 * "oil. hurt."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1421  %75"Get Ready!"/ * "The scientist x-x-x"c;
+
++1422 * "juice picked"<BranchIfWrong 251> c;
+
++1423 * "Europe a mouse"<BranchIfWrong 251> c;
+
+-1424 * "and sun"<BranchIfWrong 251> c;
+
++1425 * "of metal trained it"<BranchIfWrong 251> c;
+
+-1426 * "tired. view."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1431  %75"Get Ready!"/ * "x-x-x Our new"c;
+
+-1432 * "director today"<BranchIfWrong 251> c;
+
++1433 * "year hired"<BranchIfWrong 251> c;
+
+-1434 * "seven they"<BranchIfWrong 251> c;
+
+-1435 * "hundred likes"<BranchIfWrong 251> c;
+
++1436 * "numbers. employees."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+=1441  %75"Get Ready!"/ * "The giant x-x-x"c;
+
+-1442 * "monster without"<BranchIfWrong 251> c;
+
++1443 * "were eats"<BranchIfWrong 251> c;
+
++1444 * "urgence fishes"<BranchIfWrong 251> c;
+
+-1445 * "and not"<BranchIfWrong 251> c;
+
+-1446 * "birds. where."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+=1451  %75"Get Ready!"/ * "Many x-x-x"c;
+
++1452 * "an bad"<BranchIfWrong 251> c;
+
+-1453 * "students kicked"<BranchIfWrong 251> c;
+
++1454 * "coma were"<BranchIfWrong 251> c;
+
+-1455 * "expelled number"<BranchIfWrong 251> c;
+
+-1456 * "from school. two meters."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+=1461  %75"Get Ready!"/ * "x-x-x On"c;
+
+-1462 * "Saturdays them"<BranchIfWrong 251> c;
+
++1463 * "ball and"<BranchIfWrong 251> c;
+
+-1464 * "Sundays never"<BranchIfWrong 251> c;
+
++1465 * "me neither I usually"<BranchIfWrong 251> c;
+
++1466 * "bed. study."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1471  %75"Get Ready!"/ * "The boy x-x-x"c;
+
++1472 * "bottle presented"<BranchIfWrong 251> c;
+
++1473 * "reading his girlfriend"<BranchIfWrong 251> c;
+
+-1474 * "a necklace gathering"<BranchIfWrong 251> c;
+
++1475 * "milk for"<BranchIfWrong 251> c;
+
+-1476 * "Christmas. push up."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1481  %75"Get Ready!"/ * "The musician x-x-x"c;
+
+-1482 * "sold by author"<BranchIfWrong 251> c;
+
++1483 * "hello his friend"<BranchIfWrong 251> c;
+
+-1484 * "a guitar staring"<BranchIfWrong 251> c;
+
++1485 * "days without"<BranchIfWrong 251> c;
+
+-1486 * "strings. miles."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+=1501  %75"Get Ready!"/ * "The student x-x-x"c;
+
++1502 * "southeast grabbed"<BranchIfWrong 251> c;
+
+-1503 * "the door of me"<BranchIfWrong 251> c;
+
+-1504 * "and may"<BranchIfWrong 251> c;
+
++1505 * "with fishes pulled it"<BranchIfWrong 251> c;
+
+-1506 * "shut. round."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1511  %75"Get Ready!"/ * "The student x-x-x"c;
+
++1512 * "where lost"<BranchIfWrong 251> c;
+
++1513 * "to breath the tablet"<BranchIfWrong 251> c;
+
+-1514 * "and no"<BranchIfWrong 251> c;
+
++1515 * "with coffee found it"<BranchIfWrong 251> c;
+
+-1516 * "broken. visa."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1521  %75"Get Ready!"/ * "The father x-x-x"c;
+
+-1522 * "refurbished furthermore"<BranchIfWrong 251> c;
+
++1523 * "with hair the house"<BranchIfWrong 251> c;
+
++1524 * "him and"<BranchIfWrong 251> c;
+
+-1525 * "painted it can’t it"<BranchIfWrong 251> c;
+
+-1526 * "beautiful. books."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1531  %75"Get Ready!"/ * "x-x-x Many"c;
+
++1532 * "isn’t soccer"<BranchIfWrong 251> c;
+
+-1533 * "fans were"<BranchIfWrong 251> c;
+
++1534 * "against tried"<BranchIfWrong 251> c;
+
++1535 * "of quality to invade"<BranchIfWrong 251> c;
+
++1536 * "on red. the stadium."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1541  %75"Get Ready!"/ * "Yesterday x-x-x"c;
+
++1542 * "of iron an angry"<BranchIfWrong 251> c;
+
++1543 * "pianos woman"<BranchIfWrong 251> c;
+
+-1544 * "hit tv"<BranchIfWrong 251> c;
+
++1545 * "in war one of"<BranchIfWrong 251> c;
+
+-1546 * "the reporters. at night."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1551  %75"Get Ready!"/ * "x-x-x The little"c;
+
++1552 * "today monkeys"<BranchIfWrong 251> c;
+
++1553 * "any eat"<BranchIfWrong 251> c;
+
+-1554 * "bananas jump"<BranchIfWrong 251> c;
+
++1555 * "salt and"<BranchIfWrong 251> c;
+
++1556 * "intelligent. papayas."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1561  %75"Get Ready!"/ * "The student x-x-x"c;
+
++1562 * "south will"<BranchIfWrong 251> c;
+
+-1563 * "study liked"<BranchIfWrong 251> c;
+
+-1564 * "math candy"<BranchIfWrong 251> c;
+
++1565 * "eye or"<BranchIfWrong 251> c;
+
+-1566 * "physics. crazy."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1571  %75"Get Ready!"/ * "The driver x-x-x"c;
+
+-1572 * "delivered eggs"<BranchIfWrong 251> c;
+
++1573 * "socio the client"<BranchIfWrong 251> c;
+
++1574 * "is the product"<BranchIfWrong 251> c;
+
+-1575 * "very nose"<BranchIfWrong 251> c;
+
+-1576 * "quickly. stands."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1581  %75"Get Ready!"/ * "x-x-x The director"c;
+
++1582 * "banana sent"<BranchIfWrong 251> c;
+
+-1583 * "the staff stigmatizes"<BranchIfWrong 251> c;
+
++1584 * "were an email"<BranchIfWrong 251> c;
+
++1585 * "strata with"<BranchIfWrong 251> c;
+
++1586 * "bike. the files."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1601  %75"Get Ready!"/ * "The kid x-x-x"c;
+
++1602 * "oven painted"<BranchIfWrong 251> c;
+
++1603 * "from France the paper"<BranchIfWrong 251> c;
+
+-1604 * "and our"<BranchIfWrong 251> c;
+
+-1605 * "blew it of iron"<BranchIfWrong 251> c;
+
++1606 * "medicine. dry."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1611  %75"Get Ready!"/ * "x-x-x The eagle"c;
+
+-1612 * "caught hour"<BranchIfWrong 251> c;
+
+-1613 * "the fish to run"<BranchIfWrong 251> c;
+
++1614 * "war and"<BranchIfWrong 251> c;
+
+-1615 * "ate it from me"<BranchIfWrong 251> c;
+
+-1616 * "alive. without."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1621  %75"Get Ready!"/ * "x-x-x The driver"c;
+
+-1622 * "vacuumed chicken"<BranchIfWrong 251> c;
+
++1623 * "in China the car"<BranchIfWrong 251> c;
+
++1624 * "men and"<BranchIfWrong 251> c;
+
+-1625* "washed it by home"<BranchIfWrong 251> c;
+
++1626 * "hobby. shiny."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1631  %75"Get Ready!"/ * "x-x-x Fifteen"c;
+
++1632 * "Lucy people"<BranchIfWrong 251> c;
+
+-1633 * "showed up a tiger"<BranchIfWrong 251> c;
+
++1634 * "go to at my"<BranchIfWrong 251> c;
+
+-1635 * "apartment ignorant"<BranchIfWrong 251> c;
+
+-1636 * "yesterday. treasures."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+=1641  %75"Get Ready!"/ * " x-x-x A strong"c;
+
+-1642 * "rain seen"<BranchIfWrong 251> c;
+
++1643 * "person washed"<BranchIfWrong 251> c;
+
++1644 * "an uncle my car"<BranchIfWrong 251> c;
+
+-1645 * "early México"<BranchIfWrong 251> c;
+
+-1646 * "this morning. that water."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+=1651  %75"Get Ready!"/ * "x-x-x Today"c;
+
++1652 * "at them there were"<BranchIfWrong 251> c;
+
++1653 * "meridian thousands"<BranchIfWrong 251> c;
+
+-1654 * "of people in ink"<BranchIfWrong 251> c;
+
+-1655 * "in the look at"<BranchIfWrong 251> c;
+
++1656 * "did. street."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1661  %75"Get Ready!"/ * "I will x-x-x"c;
+
++1662 * "did buy"<BranchIfWrong 251> c;
+
++1663 * "in life a house"<BranchIfWrong 251> c;
+
+-1664 * "or eye"<BranchIfWrong 251> c;
+
+-1665 * "an apartment to lighten"<BranchIfWrong 251> c;
+
++1666 * "my doctor. this year."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1671  %75"Get Ready!"/ * "x-x-x The father"c;
+
+-1672 * "purchased new york"<BranchIfWrong 251> c;
+
++1673 * "Europe the kids"<BranchIfWrong 251> c;
+
++1674 * "call me a computer"<BranchIfWrong 251> c;
+
+-1675* "full eats"<BranchIfWrong 251> c;
+
++1676 * "can’t. of games."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1681  %75"Get Ready!"/ * "x-x-x The grandma"c;
+
++1682 * "phonology offered"<BranchIfWrong 251> c;
+
+-1683 * "the boy permit"<BranchIfWrong 251> c;
+
++1684 * "played a candy"<BranchIfWrong 251> c;
+
+-1685 * "for statement"<BranchIfWrong 251> c;
+
+-1686 * "dessert. battle."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+$
+
+0 “Take a rest ....... Whenever you are ready press ENTER to continue the task”;
+
+=8800  %75"Get Ready!"/ * " x-x-x The strong "c;
+
++8800 * "where athlete"<BranchIfWrong 251> c;
+
++8800 * "information won"<BranchIfWrong 251> c;
+
++8800 * "start that"<BranchIfWrong 251> c;
+
+-8800 * "important furthermore"<BranchIfWrong 251> c;
+
+-8800 * "competition. provided."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 8800> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+=8800  %75"Get Ready!"/ * " x-x-x The brave "c;
+
+-8800 * "soldier what"<BranchIfWrong 251> c;
+
++8800 * "our teacher marched to"<BranchIfWrong 251> c;
+
++8800 * "binary that"<BranchIfWrong 251> c;
+
+-8800 * "terrible summary"<BranchIfWrong 251> c;
+
++8800 * "math. war."<BranchIfWrong 251> c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+$
+
+=1701  %75"Get Ready!"/ * "x-x-x The woodworker"c;
+
+-1702 * "cleaned pineapple"<BranchIfWrong 251> c;
+
++1703 * "woke me the table"<BranchIfWrong 251> c;
+
++1704 * "can and"<BranchIfWrong 251> c;
+
+-1705 * "sanded it by me"<BranchIfWrong 251> c;
+
+-1706 * "smooth. peanut."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1711  %75"Get Ready!"/ * "x-x-x The kid"c;
+
+-1712 * "grabbed sunset"<BranchIfWrong 251> c;
+
++1713 * "killed it the lasagna"<BranchIfWrong 251> c;
+
++1714 * "can and"<BranchIfWrong 251> c;
+
+-1715 * "ate it am I"<BranchIfWrong 251> c;
+
+-1716 * "cold. officer."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1721  %75"Get Ready!"/ * "The kid x-x-x"c;
+
++1722 * "lion grabbed"<BranchIfWrong 251> c;
+
+-1723 * "his toy could I"<BranchIfWrong 251> c;
+
++1724 * "are and"<BranchIfWrong 251> c;
+
++1725 * "of plastic twisted it"<BranchIfWrong 251> c;
+
+-1726 * "broken. window."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1731  %75"Get Ready!"/ * "The famous x-x-x"c;
+
++1732 * "under magician"<BranchIfWrong 251> c;
+
+-1733 * "hid egg"<BranchIfWrong 251> c;
+
+-1734 * "the elephant metaphysical"<BranchIfWrong 251> c;
+
++1735 * "flyer very"<BranchIfWrong 251> c;
+
+-1736 * "quickly. safest."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1741  %75"Get Ready!"/ * "You have x-x-x"c;
+
++1742 * "may not to stop"<BranchIfWrong 251> c;
+
++1743 * "glasses kissing"<BranchIfWrong 251> c;
+
+-1744 * "my sister of cancer"<BranchIfWrong 251> c;
+
+-1745 * "in front did you"<BranchIfWrong 251> c;
+
++1746 * "to sky. of me."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1751  %75"Get Ready!"/ * "x-x-x The Alzheimer"c;
+
+-1752 * "disease geography"<BranchIfWrong 251> c;
+
++1753 * "paper modifies"<BranchIfWrong 251> c;
+
+-1754 * "parts of instead of"<BranchIfWrong 251> c;
+
+-1755 * "the human in room"<BranchIfWrong 251> c;
+
++1756 * "your. brain."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1761  %75"Get Ready!"/ * "x-x-x The kid"c;
+
+-1762 * "bought rained"<BranchIfWrong 251> c;
+
++1763 * "to travel a game"<BranchIfWrong 251> c;
+
++1764 * "left and"<BranchIfWrong 251> c;
+
+-1765 * "some done"<BranchIfWrong 251> c;
+
+-1766 * "DVDs. FBI."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1771  %75"Get Ready!"/ * "The mechanic x-x-x"c;
+
++1772 * "whether explained"<BranchIfWrong 251> c;
+
+-1773 * "the driver cough"<BranchIfWrong 251> c;
+
+-1774 * "the problem worn"<BranchIfWrong 251> c;
+
++1775 * "occupation with"<BranchIfWrong 251> c;
+
+-1776 * "the car. fear."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1781  %75"Get Ready!"/ * "My uncle x-x-x"c;
+
++1782 * "no snow gave"<BranchIfWrong 251> c;
+
++1783 * "where his sister"<BranchIfWrong 251> c;
+
+-1784 * "a gift on board"<BranchIfWrong 251> c;
+
+-1785 * "he sauce"<BranchIfWrong 251> c;
+
++1786 * "by them. liked."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1801  %75"Get Ready!"/ * "x-x-x The coach"c;
+
++1802 * "earth got"<BranchIfWrong 251> c;
+
+-1803 * "the gallon of music"<BranchIfWrong 251> c;
+
+-1804 * "and fly"<BranchIfWrong 251> c;
+
++1805 * "were got filled it"<BranchIfWrong 251> c;
+
++1806 * "galaxy. full."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1811  %75"Get Ready!"/ * "x-x-x The girl"c;
+
+-1812 * "cleaned theirs"<BranchIfWrong 251> c;
+
++1813 * "sold out the purse"<BranchIfWrong 251> c;
+
+-1814 * "and men"<BranchIfWrong 251> c;
+
+-1815 * "brought it up front"<BranchIfWrong 251> c;
+
++1816 * "pencil. empty."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1821  %75"Get Ready!"/ * "The vet x-x-x"c;
+
++1822 * "are bought"<BranchIfWrong 251> c;
+
+-1823 * "a dog to me"<BranchIfWrong 251> c;
+
++1824 * "was and"<BranchIfWrong 251> c;
+
+-1825 * "fed it hi there"<BranchIfWrong 251> c;
+
+-1826 * "sick. clown."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1831  %75"Get Ready!"/ * "Josh x-x-x"c;
+
++1832 * "but and"<BranchIfWrong 251> c;
+
+-1833 * "my sister did you"<BranchIfWrong 251> c;
+
+-1834 * "studied broken"<BranchIfWrong 251> c;
+
++1835 * "of movies in another"<BranchIfWrong 251> c;
+
+-1836 * "country. strawberry."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+=1841  %75"Get Ready!"/ * "x-x-x Rebeca"c;
+
++1842 * "bin said"<BranchIfWrong 251> c;
+
++1843 * "of that"<BranchIfWrong 251> c;
+
+-1844 * "she mine"<BranchIfWrong 251> c;
+
+-1845 * "wants to by car"<BranchIfWrong 251> c;
+
++1846 * "guitar. sing."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+=1851  %75"Get Ready!"/ * "x-x-x Our school"c;
+
+-1852 * "has when"<BranchIfWrong 251> c;
+
++1853 * "went to one hundred"<BranchIfWrong 251> c;
+
++1854 * "the and"<BranchIfWrong 251> c;
+
++1855 * "alphabet fifty"<BranchIfWrong 251> c;
+
+-1856 * "students. play."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+=1861  %75"Get Ready!"/ * "x-x-x The client"c;
+
++1862 * "in circle wants to"<BranchIfWrong 251> c;
+
+-1863 * "talk to a song"<BranchIfWrong 251> c;
+
+-1864 * "the manager of feelings"<BranchIfWrong 251> c;
+
++1865 * "a kiss as soon"<BranchIfWrong 251> c;
+
++1866 * "the galaxy as possible"<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+=1871  %75"Get Ready!"/ * "x-x-x The scientist"c;
+
+-1872 * "reported old"<BranchIfWrong 251> c;
+
++1873 * "should his colleague"<BranchIfWrong 251> c;
+
+-1874 * "the findings north"<BranchIfWrong 251> c;
+
+-1875 * "of champagne"<BranchIfWrong 251> c;
+
++1876 * "intersect. his research."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+=1881  %75"Get Ready!"/ * "x-x-x The girl"c;
+
+-1882 * "forwarded sorry"<BranchIfWrong 251> c;
+
++1883 * "manner her boyfriend"<BranchIfWrong 251> c;
+
++1884 * "of you a message"<BranchIfWrong 251> c;
+
++1885 * "egg with"<BranchIfWrong 251> c;
+
+-1886 * "a joke. be."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1901  %75"Get Ready!"/ * "The girl x-x-x"c;
+
++1902 * "apple opened"<BranchIfWrong 251> c;
+
++1903 * "from me the aquarium"<BranchIfWrong 251> c;
+
++1904 * "him and"<BranchIfWrong 251> c;
+
+-1905 * "drained it of paper"<BranchIfWrong 251> c;
+
++1906 * "life. empty."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1911  %75"Get Ready!"/ * "The player x-x-x"c;
+
++1912 * "sun washed"<BranchIfWrong 251> c;
+
+-1913 * "the sock flew it"<BranchIfWrong 251> c;
+
++1914 * "bass and"<BranchIfWrong 251> c;
+
+-1915 * "used it from which"<BranchIfWrong 251> c;
+
++1916 * "apple. wet."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1921  %75"Get Ready!"/ * "x-x-x The grandma"c;
+
++1922 * "floor hugged"<BranchIfWrong 251> c;
+
+-1923 * "the cat of metal"<BranchIfWrong 251> c;
+
++1924 * "sun and"<BranchIfWrong 251> c;
+
+-1925 * "patted it for us"<BranchIfWrong 251> c;
+
++1926 * "band. sleepy."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1931  %75"Get Ready!"/ * "Elizabeth x-x-x"c;
+
++1932 * "pigs always"<BranchIfWrong 251> c;
+
+-1933 * "wakes up ice cream"<BranchIfWrong 251> c;
+
++1934 * "the mirror at nine"<BranchIfWrong 251> c;
+
+-1935 * "or one"<BranchIfWrong 251> c;
+
++1936 * "my mother. at ten."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1941  %75"Get Ready!"/ * "Paul x-x-x"c;
+
++1942 * "to school likes to"<BranchIfWrong 251> c;
+
+-1943 * "visit parts"<BranchIfWrong 251> c;
+
++1944 * "in the his friends"<BranchIfWrong 251> c;
+
+-1945 * "and done"<BranchIfWrong 251> c;
+
++1946 * "wrote. relatives."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1951  %75"Get Ready!"/ * "My parents x-x-x"c;
+
++1952 * "sky and"<BranchIfWrong 251> c;
+
++1953 * "choice of my friends"<BranchIfWrong 251> c;
+
+-1954 * "came bed"<BranchIfWrong 251> c;
+
+-1955 * "to my in of"<BranchIfWrong 251> c;
+
++1956 * "Brazil. party."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1961  %75"Get Ready!"/ * "The basketball x-x-x"c;
+
++1962 * "swum player"<BranchIfWrong 251> c;
+
++1963 * "my cars wants to"<BranchIfWrong 251> c;
+
++1964 * "can make"<BranchIfWrong 251> c;
+
+-1965 * "lots of with me"<BranchIfWrong 251> c;
+
++1966 * "life. money."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1971  %75"Get Ready!"/ * "The lawyer x-x-x"c;
+
++1972 * "it whispered"<BranchIfWrong 251> c;
+
++1973 * "carrots his client"<BranchIfWrong 251> c;
+
+-1974 * "a comment doggie"<BranchIfWrong 251> c;
+
+-1975 * "during will"<BranchIfWrong 251> c;
+
++1976 * "walked. the meeting."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=1981  %75"Get Ready!"/ * "The politician x-x-x"c;
+
++1982 * "cows told"<BranchIfWrong 251> c;
+
++1983 * "sun the reporter"<BranchIfWrong 251> c;
+
++1984 * "me a lie"<BranchIfWrong 251> c;
+
+-1985 * "nobody let’s"<BranchIfWrong 251> c;
+
++1986 * "we. believed."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+
+
+=2001  %75"Get Ready!"/ * "x-x-x The guitarist "c;
+
++2002 * "duration unrolled"<BranchIfWrong 251> c;
+
+-2003 * "the cable grab you"<BranchIfWrong 251> c;
+
+-2004 * "and put"<BranchIfWrong 251> c;
+
++2005 * "with lime pulled it"<BranchIfWrong 251> c;
+
++2006 * "fork. straight."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=2011  %75"Get Ready!"/ * "x-x-x The teacher "c;
+
+-2012 * "got hers"<BranchIfWrong 251> c;
+
++2013 * "look up the tea"<BranchIfWrong 251> c;
+
+-2014 * "and ball"<BranchIfWrong 251> c;
+
++2015 * "can’t us drank it"<BranchIfWrong 251> c;
+
++2016 * "how. hot."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+
+
+=2021  %75"Get Ready!"/ * "The mother x-x-x"c;
+
++2022 * "blue swept"<BranchIfWrong 251> c;
+
+-2023 * "the floor by car"<BranchIfWrong 251> c;
+
++2024 * "is and"<BranchIfWrong 251> c;
+
+-2025 * "watered it to music"<BranchIfWrong 251> c;
+
++2026 * "table. slippery."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=2031  %75"Get Ready!"/ * "x-x-x Our"c;
+
+-2032 * "team the"<BranchIfWrong 251> c;
+
+-2033 * "will moon"<BranchIfWrong 251> c;
+
++2034 * "gorilla play"<BranchIfWrong 251> c;
+
+-2035 * "in the by us"<BranchIfWrong 251> c;
+
+-2036 * "tournament. clothes."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+=2041  %75"Get Ready!"/ * "x-x-x There is"c;
+
+-2042 * "a chair are theirs"<BranchIfWrong 251> c;
+
++2043 * "sun and"<BranchIfWrong 251> c;
+
+-2044 * "a table of math"<BranchIfWrong 251> c;
+
++2045 * "did I next to"<BranchIfWrong 251> c;
+
++2046 * "with time. the door."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=2051  %75"Get Ready!"/ * " I will x-x-x"c;
+
++2052 * "wrote buy"<BranchIfWrong 251> c;
+
+-2053 * "new cut"<BranchIfWrong 251> c;
+
++2054 * "should shoes"<BranchIfWrong 251> c;
+
++2055 * "am and"<BranchIfWrong 251> c;
+
+-2056 * "socks. ill."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=2061  %75"Get Ready!"/ * "x-x-x The instructor "c;
+
++2062 * "duration prepared"<BranchIfWrong 251> c;
+
+-2063 * "the class care of"<BranchIfWrong 251> c;
+
+-2064 * "for the down to"<BranchIfWrong 251> c;
+
++2065 * "light new"<BranchIfWrong 251> c;
+
++2066 * "intend. students."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=2071  %75"Get Ready!"/ * "The man x-x-x"c;
+
++2072 * "salsa carried"<BranchIfWrong 251> c;
+
++2073 * "had the lady"<BranchIfWrong 251> c;
+
+-2074 * "the bags stars"<BranchIfWrong 251> c;
+
+-2075 * "with says"<BranchIfWrong 251> c;
+
++2076 * "now. groceries."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+=2081  %75"Get Ready!"/ * "The president x-x-x"c;
+
++2082 * "clouds awarded"<BranchIfWrong 251> c;
+
++2083 * "danger the soldier"<BranchIfWrong 251> c;
+
++2084 * "rhyme a medal"<BranchIfWrong 251> c;
+
+-2085 * "during sleep"<BranchIfWrong 251> c;
+
++2086 * "beer. the ceremony."<BranchIfWrong 251> c;
+
+0c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0 c;
+
+0"CORRECT!"/<BranchIfCorrect 01> c;
+
+251 %40 "INCORRECT!"/@2 "Let’s go to the next sentence.";
+
+01 %40 /@2;
+
+
+
+
+
+$
+
+000 <ln -3>"This is the end of the test. Thank you very much for your participation!”;
+
+$
+
+
+
+

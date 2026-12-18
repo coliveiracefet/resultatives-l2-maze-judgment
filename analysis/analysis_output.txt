@@ -1,0 +1,343 @@
+R: R version 4.5.3 (2026-03-11) 
+lme4         2.0.6
+lmerTest     3.2.1
+emmeans      2.0.5
+ordinal      2026.7.26
+performance  0.20.0
+ggplot2      4.0.3
+
+== Maze: excluded trials by group and construction (Table 4 totals)
+    DPC RST UR
+IB   35  29 33
+NIB  20  18 20
+NS   11  16 26
+Total: 208 of 1608 
+Valid trials: 1400  min RT: 394.39 ms
+
+== Table 3: mean RT (ms) by group and construction
+       RST    DPC     UR
+NIB 1079.9 1038.0 1372.9
+IB  1081.8 1074.9 1497.4
+NS   872.0 1006.6 1337.1
+
+== Box-Cox lambda for raw RT
+[1] -0.4
+
+== Table 5: fixed effects (log RT)
+                Estimate Std. Error     df  t value Pr(>|t|)
+(Intercept)       6.9080     0.0661   61.1 104.5869 1.26e-70
+groupIB           0.0171     0.0639   85.8   0.2674 7.90e-01
+groupNS          -0.1883     0.0642   84.4  -2.9321 4.33e-03
+condDPC          -0.0049     0.0730   28.0  -0.0671 9.47e-01
+condUR            0.2178     0.0758   31.8   2.8726 7.19e-03
+groupIB:condDPC   0.0257     0.0443 1259.4   0.5813 5.61e-01
+groupNS:condDPC   0.1508     0.0436 1256.5   3.4602 5.58e-04
+groupIB:condUR    0.1142     0.0521   95.1   2.1907 3.09e-02
+groupNS:condUR    0.1592     0.0521   91.7   3.0558 2.94e-03
+ Groups   Name        Std.Dev.
+ pid      (Intercept) 0.184177
+ pid.1    cond_UR     0.090245
+ item     (Intercept) 0.131065
+ Residual             0.269909
+# R2 for Mixed Models
+
+  Conditional R2: 0.506
+     Marginal R2: 0.160
+Warning message:
+Random slopes not present as fixed effects. This artificially inflates the conditional r-squared.
+  Respecify the fixed effects structure of your model (add random slopes as fixed effects). 
+
+== LRT: interaction
+Data: m
+Models:
+ml(logRT ~ group + cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item)): f
+full: f
+                                                                        npar    AIC    BIC  logLik -2*log(L)  Chisq Df Pr(>Chisq)    
+ml(logRT ~ group + cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item))    9 583.18 630.38 -282.59    565.18                         
+full                                                                      13 571.93 640.11 -272.96    545.93 19.251  4  0.0007017 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+== LRT: profile
+Data: m
+Models:
+ml(logRT ~ cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item)): f
+full: f
+                                                                npar    AIC    BIC  logLik -2*log(L)  Chisq Df Pr(>Chisq)    
+ml(logRT ~ cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item))    7 585.92 622.63 -285.96    571.92                         
+full                                                              13 571.93 640.11 -272.96    545.93 25.991  6  0.0002235 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+== LRT: construction
+Data: m
+Models:
+ml(logRT ~ group + (1 | pid) + (0 + cond_UR | pid) + (1 | item)): f
+full: f
+                                                                 npar    AIC    BIC  logLik -2*log(L)  Chisq Df Pr(>Chisq)    
+ml(logRT ~ group + (1 | pid) + (0 + cond_UR | pid) + (1 | item))    7 596.99 633.70 -291.50    582.99                         
+full                                                               13 571.93 640.11 -272.96    545.93 37.062  6  1.713e-06 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+== Covariates (adjective length, SUBTLEX-US log frequency)
+Data: m
+Models:
+full: f
+cov_full: logRT ~ group + cond + (1 | pid) + (0 + cond_UR | pid) + (1 | item) + adjlen_c + lg10wf_c + group:cond
+         npar    AIC    BIC  logLik -2*log(L)  Chisq Df Pr(>Chisq)
+full       13 571.93 640.11 -272.96    545.93                     
+cov_full   15 575.81 654.48 -272.91    545.81 0.1173  2      0.943
+
+== Table 6, upper panel: UR - RST within each group
+group = NIB:
+ contrast estimate     SE  df z.ratio p.value
+ UR - RST    0.218 0.0758 Inf   2.873  0.0041
+
+group = IB:
+ contrast estimate     SE  df z.ratio p.value
+ UR - RST    0.332 0.0746 Inf   4.452 <0.0001
+
+group = NS:
+ contrast estimate     SE  df z.ratio p.value
+ UR - RST    0.377 0.0745 Inf   5.058 <0.0001
+
+Degrees-of-freedom method: asymptotic 
+
+== Table 6, lower panel: interaction contrasts (unadjusted)
+ group_revpairwise cond_revpairwise estimate     SE  df z.ratio p.value
+ IB - NIB          DPC - RST          0.0257 0.0443 Inf   0.581  0.5610
+ NS - NIB          DPC - RST          0.1508 0.0436 Inf   3.460  0.0005
+ NS - IB           DPC - RST          0.1250 0.0422 Inf   2.961  0.0031
+ IB - NIB          UR - RST           0.1142 0.0521 Inf   2.191  0.0285
+ NS - NIB          UR - RST           0.1592 0.0521 Inf   3.056  0.0022
+ NS - IB           UR - RST           0.0449 0.0503 Inf   0.894  0.3714
+ IB - NIB          UR - DPC           0.0885 0.0524 Inf   1.690  0.0910
+ NS - NIB          UR - DPC           0.0084 0.0520 Inf   0.162  0.8716
+ NS - IB           UR - DPC          -0.0801 0.0503 Inf  -1.592  0.1115
+
+Degrees-of-freedom method: asymptotic 
+
+== Sensitivity: by-item random slopes for group
+boundary (singular) fit: see help('isSingular')
+ group_revpairwise cond_revpairwise  estimate     SE  df z.ratio p.value
+ IB - NIB          DPC - RST         0.026820 0.0543 Inf   0.494  0.6215
+ NS - NIB          DPC - RST         0.148361 0.0892 Inf   1.663  0.0964
+ NS - IB           DPC - RST         0.121541 0.0613 Inf   1.984  0.0473
+ IB - NIB          UR - RST          0.108529 0.0616 Inf   1.763  0.0779
+ NS - NIB          UR - RST          0.149144 0.0941 Inf   1.584  0.1131
+ NS - IB           UR - RST          0.040615 0.0676 Inf   0.601  0.5480
+ IB - NIB          UR - DPC          0.081709 0.0617 Inf   1.323  0.1857
+ NS - NIB          UR - DPC          0.000783 0.0941 Inf   0.008  0.9934
+ NS - IB           UR - DPC         -0.080926 0.0676 Inf  -1.196  0.2316
+
+Degrees-of-freedom method: asymptotic 
+
+== Sensitivity: raw RT
+ group_revpairwise cond_revpairwise estimate   SE  df z.ratio p.value
+ IB - NIB          DPC - RST           41.95 59.9 Inf   0.701  0.4835
+ NS - NIB          DPC - RST          177.67 58.9 Inf   3.015  0.0026
+ NS - IB           DPC - RST          135.72 57.1 Inf   2.376  0.0175
+ IB - NIB          UR - RST           149.35 91.6 Inf   1.630  0.1031
+ NS - NIB          UR - RST           155.60 91.9 Inf   1.693  0.0905
+ NS - IB           UR - RST             6.25 88.3 Inf   0.071  0.9436
+ IB - NIB          UR - DPC           107.40 91.9 Inf   1.169  0.2424
+ NS - NIB          UR - DPC           -22.07 91.8 Inf  -0.240  0.8101
+ NS - IB           UR - DPC          -129.47 88.4 Inf  -1.465  0.1430
+
+Degrees-of-freedom method: asymptotic 
+
+== Judgment: response codes
+
+  1   2   3   4   5   X   Y 
+ 52  78 206 299 812  82  31 
+Excluded by group (%):
+  IB  NIB   NS 
+11.2  5.0  5.1 
+
+== Table 7: mean and median ratings
+     RST   UR  DPC
+NIB 4.28 3.97 4.64
+IB  4.44 4.15 4.56
+NS  4.47 3.01 4.35
+    RST UR DPC
+NIB   5  4   5
+IB    5  5   5
+NS    5  3   5
+
+== Table 8: CLMM coefficients (exp() gives odds ratios)
+Cumulative Link Mixed Model fitted with the Laplace approximation
+
+formula: y ~ group * cond + (1 | pid) + (1 | item)
+data:    j
+
+ link  threshold nobs logLik   AIC     niter      max.grad cond.H 
+ logit flexible  1447 -1522.35 3072.70 1335(5344) 1.01e-03 3.0e+02
+
+Random effects:
+ Groups Name        Variance Std.Dev.
+ pid    (Intercept) 0.9721   0.9859  
+ item   (Intercept) 0.1657   0.4071  
+Number of groups:  pid 65,  item 24 
+
+Coefficients:
+                Estimate Std. Error z value Pr(>|z|)    
+groupIB           0.7881     0.3934   2.003 0.045151 *  
+groupNS           0.4216     0.3842   1.097 0.272468    
+condUR           -0.6500     0.3019  -2.153 0.031314 *  
+condDPC           1.0447     0.3231   3.234 0.001221 ** 
+groupIB:condUR   -0.1589     0.3350  -0.474 0.635311    
+groupNS:condUR   -1.9593     0.3136  -6.247 4.19e-10 ***
+groupIB:condDPC  -0.4378     0.3726  -1.175 0.239910    
+groupNS:condDPC  -1.1971     0.3391  -3.530 0.000415 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Threshold coefficients:
+    Estimate Std. Error z value
+1|2  -4.1056     0.3480 -11.798
+2|3  -2.9956     0.3277  -9.141
+3|4  -1.5275     0.3152  -4.847
+4|5  -0.1888     0.3117  -0.606
+
+== LRT: interaction
+Likelihood ratio tests of cumulative link models:
+ 
+                                                          formula:                                  link: threshold:
+clmm(y ~ group + cond + (1 | pid) + (1 | item), data = j) y ~ group + cond + (1 | pid) + (1 | item) logit flexible  
+m_clmm                                                    y ~ group * cond + (1 | pid) + (1 | item) logit flexible  
+
+                                                          no.par    AIC  logLik LR.stat df Pr(>Chisq)    
+clmm(y ~ group + cond + (1 | pid) + (1 | item), data = j)     10 3114.0 -1547.0                          
+m_clmm                                                        14 3072.7 -1522.3  49.342  4  4.953e-10 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+== LRT: profile
+Likelihood ratio tests of cumulative link models:
+ 
+                                                  formula:                                  link: threshold:
+clmm(y ~ cond + (1 | pid) + (1 | item), data = j) y ~ cond + (1 | pid) + (1 | item)         logit flexible  
+m_clmm                                            y ~ group * cond + (1 | pid) + (1 | item) logit flexible  
+
+                                                  no.par    AIC  logLik LR.stat df Pr(>Chisq)    
+clmm(y ~ cond + (1 | pid) + (1 | item), data = j)      8 3124.4 -1554.2                          
+m_clmm                                                14 3072.7 -1522.3  63.726  6  7.849e-12 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+== LRT: construction
+Likelihood ratio tests of cumulative link models:
+ 
+                                                   formula:                                  link: threshold:
+clmm(y ~ group + (1 | pid) + (1 | item), data = j) y ~ group + (1 | pid) + (1 | item)        logit flexible  
+m_clmm                                             y ~ group * cond + (1 | pid) + (1 | item) logit flexible  
+
+                                                   no.par    AIC  logLik LR.stat df Pr(>Chisq)    
+clmm(y ~ group + (1 | pid) + (1 | item), data = j)      8 3142.2 -1563.1                          
+m_clmm                                                 14 3072.7 -1522.3  81.513  6  1.739e-15 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+== Table 9: groups within each construction
+cond = RST:
+ contrast estimate    SE  df z.ratio p.value
+ NIB - IB   -0.788 0.393 Inf  -2.003  0.1114
+ NIB - NS   -0.422 0.384 Inf  -1.097  0.5157
+ IB - NS     0.366 0.388 Inf   0.945  0.6119
+
+cond = UR:
+ contrast estimate    SE  df z.ratio p.value
+ NIB - IB   -0.629 0.380 Inf  -1.656  0.2222
+ NIB - NS    1.538 0.370 Inf   4.151 <0.0001
+ IB - NS     2.167 0.373 Inf   5.809 <0.0001
+
+cond = DPC:
+ contrast estimate    SE  df z.ratio p.value
+ NIB - IB   -0.350 0.416 Inf  -0.842  0.6767
+ NIB - NS    0.776 0.394 Inf   1.967  0.1205
+ IB - NS     1.126 0.399 Inf   2.823  0.0132
+
+P value adjustment: tukey method for comparing a family of 3 estimates 
+
+== Table 10: constructions within each group
+group = NIB:
+ contrast  estimate    SE  df z.ratio p.value
+ RST - UR     0.650 0.302 Inf   2.153  0.0795
+ RST - DPC   -1.045 0.323 Inf  -3.234  0.0035
+ UR - DPC    -1.695 0.319 Inf  -5.313 <0.0001
+
+group = IB:
+ contrast  estimate    SE  df z.ratio p.value
+ RST - UR     0.809 0.323 Inf   2.501  0.0332
+ RST - DPC   -0.607 0.345 Inf  -1.758  0.1839
+ UR - DPC    -1.416 0.339 Inf  -4.176 <0.0001
+
+group = NS:
+ contrast  estimate    SE  df z.ratio p.value
+ RST - UR     2.609 0.304 Inf   8.591 <0.0001
+ RST - DPC    0.152 0.307 Inf   0.497  0.8727
+ UR - DPC    -2.457 0.301 Inf  -8.174 <0.0001
+
+P value adjustment: tukey method for comparing a family of 3 estimates 
+
+== Interaction contrasts (unadjusted)
+ group_revpairwise cond_revpairwise estimate    SE  df z.ratio p.value
+ IB - NIB          UR - RST           -0.159 0.335 Inf  -0.474  0.6353
+ NS - NIB          UR - RST           -1.959 0.314 Inf  -6.247 <0.0001
+ NS - IB           UR - RST           -1.800 0.334 Inf  -5.383 <0.0001
+ IB - NIB          DPC - RST          -0.438 0.373 Inf  -1.175  0.2399
+ NS - NIB          DPC - RST          -1.197 0.339 Inf  -3.530  0.0004
+ NS - IB           DPC - RST          -0.759 0.360 Inf  -2.108  0.0350
+ IB - NIB          DPC - UR           -0.279 0.361 Inf  -0.773  0.4396
+ NS - NIB          DPC - UR            0.762 0.323 Inf   2.360  0.0183
+ NS - IB           DPC - UR            1.041 0.344 Inf   3.026  0.0025
+
+
+== Sensitivity: CLMM with random slopes
+group = NIB:
+ contrast  estimate    SE  df z.ratio p.value
+ RST - UR     0.729 0.422 Inf   1.728  0.1947
+ RST - DPC   -1.056 0.374 Inf  -2.825  0.0131
+ UR - DPC    -1.785 0.422 Inf  -4.230 <0.0001
+
+group = IB:
+ contrast  estimate    SE  df z.ratio p.value
+ RST - UR     0.872 0.475 Inf   1.836  0.1579
+ RST - DPC   -0.576 0.441 Inf  -1.306  0.3917
+ UR - DPC    -1.448 0.474 Inf  -3.056  0.0064
+
+group = NS:
+ contrast  estimate    SE  df z.ratio p.value
+ RST - UR     2.961 0.541 Inf   5.473 <0.0001
+ RST - DPC    0.166 0.497 Inf   0.334  0.9402
+ UR - DPC    -2.795 0.527 Inf  -5.300 <0.0001
+
+P value adjustment: tukey method for comparing a family of 3 estimates 
+boundary (singular) fit: see help('isSingular')
+
+== z-scores: interaction LRT
+boundary (singular) fit: see help('isSingular')
+Data: j
+Models:
+zf(z ~ group + cond + (1 | pid) + (0 + cond_DPC | pid) + (0 + cond_UR | pid) + (1 | item)): f
+m_z: f
+                                                                                           npar    AIC    BIC  logLik -2*log(L)  Chisq Df Pr(>Chisq)    
+zf(z ~ group + cond + (1 | pid) + (0 + cond_DPC | pid) + (0 + cond_UR | pid) + (1 | item))   10 3798.4 3851.2 -1889.2    3778.4                         
+m_z                                                                                          14 3752.4 3826.3 -1862.2    3724.4 53.999  4  5.265e-11 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+ group_revpairwise cond_revpairwise estimate    SE  df z.ratio p.value
+ IB - NIB          UR - RST           0.0212 0.145 Inf   0.146  0.8840
+ NS - NIB          UR - RST          -0.8792 0.144 Inf  -6.100 <0.0001
+ NS - IB           UR - RST          -0.9004 0.142 Inf  -6.344 <0.0001
+ IB - NIB          DPC - RST         -0.3626 0.137 Inf  -2.645  0.0082
+ NS - NIB          DPC - RST         -0.5455 0.137 Inf  -3.968 <0.0001
+ NS - IB           DPC - RST         -0.1829 0.134 Inf  -1.365  0.1721
+ IB - NIB          DPC - UR          -0.3838 0.144 Inf  -2.658  0.0079
+ NS - NIB          DPC - UR           0.3337 0.143 Inf   2.334  0.0196
+ NS - IB           DPC - UR           0.7175 0.141 Inf   5.091 <0.0001
+
+Degrees-of-freedom method: asymptotic 
+
+Done.
